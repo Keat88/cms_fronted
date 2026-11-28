@@ -50,7 +50,7 @@ function sidebarMarkup(user, offcanvas = false) {
   return `
     <div class="brand">
       <div class="brand-mark"><i class="bi bi-diagram-3-fill"></i></div>
-      <div class="brand-word" id="${id}">Connect<span>ly</span></div>
+      <div class="brand-word" id="${id}">Contact<span>CMS</span></div>
     </div>
     ${navMarkup(user)}
     <div class="sidebar-footer">
@@ -65,7 +65,6 @@ function sidebarMarkup(user, offcanvas = false) {
         <i class="bi bi-box-arrow-left" aria-hidden="true"></i>
         <span>Log out</span>
       </button>
-      <div class="sidebar-note mt-2 px-2">Demo workspace · mock data</div>
     </div>
   `;
 }
@@ -138,8 +137,8 @@ function topbarMarkup(user, title, subtitle) {
 function footerMarkup() {
   return `
     <div class="d-flex flex-wrap justify-content-between gap-2">
-      <span>© ${new Date().getFullYear()} Connectly. Built for better relationships.</span>
-      <span><i class="bi bi-shield-check me-1"></i>Frontend demo · backend must enforce authorization</span>
+      <span>© ${new Date().getFullYear()} CMS Built for better relationships.</span>
+     
     </div>
   `;
 }

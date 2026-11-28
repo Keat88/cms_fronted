@@ -40,7 +40,6 @@ async function renderPage(main, user) {
 async function boot() {
   const main = document.getElementById('page-content');
   if (!main) return;
-
   const user = requireRole(main.dataset.role || null);
   if (!user) return;
 
@@ -48,7 +47,7 @@ async function boot() {
   mountShell({ user, title: main.dataset.title || 'Dashboard', subtitle: main.dataset.subtitle || '' });
   initShellInteractions(user);
   updateActiveNav();
-
+  
   const navigation = initNavigation({ user, render: renderPage });
   try {
     navigation.setCleanup(await renderPage(main, user));
@@ -56,5 +55,4 @@ async function boot() {
     main.innerHTML = `<div class="cx-nav-state"><div class="cx-nav-state-inner"><h2>Unable to load this page</h2><p>${escapeHtml(error.message)}</p></div></div>`;
   }
 }
-
 boot();

@@ -25,12 +25,14 @@
         <section class="cx-card">
           <div class="filter-bar">
             <div class="filter-search"><div class="input-group"><span class="input-group-text bg-transparent border-end-0 text-cx-muted"><i class="bi bi-search"></i></span><input type="search" class="form-control border-start-0" id="user-search" placeholder="Search name or email…" aria-label="Search users"></div></div>
-            <select class="form-select" id="user-status-filter" aria-label="Filter by status">
-              <option value="all">All statuses</option><option value="ACTIVE">Active</option><option value="SUSPENDED">Suspended</option>
-            </select>
-            <select class="form-select" id="user-role-filter" aria-label="Filter by role">
-              <option value="all">All roles</option><option value="ADMIN">Admin</option><option value="USER">User</option>
-            </select>
+            <div class="filter-controls">
+              <select class="form-select" id="user-status-filter" aria-label="Filter by status">
+                <option value="all">All statuses</option><option value="ACTIVE">Active</option><option value="SUSPENDED">Suspended</option>
+              </select>
+              <select class="form-select" id="user-role-filter" aria-label="Filter by role">
+                <option value="all">All roles</option><option value="ADMIN">Admin</option><option value="USER">User</option>
+              </select>
+            </div>
             <span class="text-cx-muted ms-auto" id="user-result-count" style="font-size:.78rem"></span>
           </div>
           <div class="table-responsive-cx" id="users-table"><div class="p-3"><div class="cx-skeleton cx-skeleton-line"></div><div class="cx-skeleton cx-skeleton-line"></div><div class="cx-skeleton cx-skeleton-line"></div></div></div>

@@ -22,16 +22,18 @@
           <p>Contacts across every user workspace.</p>
         </div>
 
-        <div class="alert alert-info d-flex align-items-start gap-2 mb-3" style="font-size:.82rem">
+        <!-- <div class="alert alert-info d-flex align-items-start gap-2 mb-3" style="font-size:.82rem">
           <i class="bi bi-eye mt-1"></i>
-          <div><strong>Read-only view.</strong> Administrators can review contacts and owners but cannot create, edit or delete user contacts. Authorization is enforced by the backend in production.</div>
-        </div>
+          Read-only view.
+        </div> -->
 
         <section class="cx-card">
           <div class="filter-bar">
             <div class="filter-search"><div class="input-group"><span class="input-group-text bg-transparent border-end-0 text-cx-muted"><i class="bi bi-search"></i></span><input type="search" class="form-control border-start-0" id="contact-search" placeholder="Search name, email or phone…" aria-label="Search contacts"></div></div>
-            <select class="form-select" id="owner-filter" aria-label="Filter by owner"><option value="all">All owners</option></select>
-            <select class="form-select" id="category-filter" aria-label="Filter by category"><option value="all">All categories</option></select>
+            <div class="filter-controls">
+              <select class="form-select" id="owner-filter" aria-label="Filter by owner"><option value="all">All owners</option></select>
+              <select class="form-select" id="category-filter" aria-label="Filter by category"><option value="all">All categories</option></select>
+            </div>
             <span class="text-cx-muted ms-auto" id="contact-result-count" style="font-size:.78rem"></span>
           </div>
           <div class="table-responsive-cx" id="contacts-table"><div class="p-3"><div class="cx-skeleton cx-skeleton-line"></div><div class="cx-skeleton cx-skeleton-line"></div><div class="cx-skeleton cx-skeleton-line"></div></div></div>

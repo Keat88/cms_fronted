@@ -1,37 +1,71 @@
 <!doctype html>
 <html lang="en" data-bs-theme="light">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Birthday Reminder · Connectly</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="../assets/css/style.css" rel="stylesheet">
 </head>
+
 <body>
   <div class="app-shell">
     <div id="sidebar-root"></div>
     <div class="app-main-wrap">
       <header class="app-topbar" id="topbar-root"></header>
-      <main class="app-content" id="page-content" data-page="user-birthdays" data-role="USER" data-title="Birthday Reminder" data-subtitle="Upcoming dates">
-        <div class="page-heading"><h1>Birthday reminders</h1><p>Upcoming birthdays from your contacts, calculated from their saved dates.</p></div>
+      <main class="app-content" id="page-content" data-page="user-birthdays" data-role="USER"
+        data-title="Birthday Reminder" data-subtitle="Upcoming dates">
+        <div class="page-heading">
+          <h1>Birthday reminders</h1>
+          <p>Upcoming birthdays from your contacts, calculated from their saved dates.</p>
+        </div>
 
         <div class="row g-3 mb-3" id="birthday-stats">
-          <div class="col-12 col-sm-6 col-xl-4"><div class="cx-card stat-card"><div class="cx-skeleton cx-skeleton-line"></div><div class="cx-skeleton cx-skeleton-line" style="height:28px;width:50%"></div></div></div>
-          <div class="col-12 col-sm-6 col-xl-4"><div class="cx-card stat-card"><div class="cx-skeleton cx-skeleton-line"></div><div class="cx-skeleton cx-skeleton-line" style="height:28px;width:50%"></div></div></div>
-          <div class="col-12 col-xl-4"><div class="cx-card stat-card"><div class="cx-skeleton cx-skeleton-line"></div><div class="cx-skeleton cx-skeleton-line" style="height:28px;width:50%"></div></div></div>
+          <div class="col-12 col-sm-6 col-xl-4">
+            <div class="cx-card stat-card">
+              <div class="cx-skeleton cx-skeleton-line"></div>
+              <div class="cx-skeleton cx-skeleton-line" style="height:28px;width:50%"></div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-4">
+            <div class="cx-card stat-card">
+              <div class="cx-skeleton cx-skeleton-line"></div>
+              <div class="cx-skeleton cx-skeleton-line" style="height:28px;width:50%"></div>
+            </div>
+          </div>
+          <div class="col-12 col-xl-4">
+            <div class="cx-card stat-card">
+              <div class="cx-skeleton cx-skeleton-line"></div>
+              <div class="cx-skeleton cx-skeleton-line" style="height:28px;width:50%"></div>
+            </div>
+          </div>
         </div>
 
         <section class="cx-card">
           <div class="filter-bar">
-            <div class="filter-search"><div class="input-group"><span class="input-group-text bg-transparent border-end-0 text-cx-muted"><i class="bi bi-search"></i></span><input type="search" class="form-control border-start-0" id="birthday-search" placeholder="Search birthdays…" aria-label="Search birthdays"></div></div>
-            <select class="form-select" id="birthday-window" aria-label="Birthday window"><option value="7">Next 7 days</option><option value="30" selected>Next 30 days</option><option value="365">All upcoming</option></select>
+            <div class="filter-search">
+              <div class="input-group"><span class="input-group-text bg-transparent border-end-0 text-cx-muted"><i
+                      class="bi bi-search"></i></span><input type="search" class="form-control border-start-0"
+                    id="birthday-search" placeholder="Search birthdays…" aria-label="Search birthdays"></div>
+            </div>
+            <select class="form-select filter-select" id="birthday-window" aria-label="Birthday window">
+              <option value="7">Next 7 days</option>
+              <option value="30" selected>Next 30 days</option>
+              <option value="365">All upcoming</option>
+            </select>
             <span class="text-cx-muted ms-auto" id="birthday-count" style="font-size:.78rem"></span>
           </div>
-          <div class="cx-card-body" id="birthday-list"><div class="cx-skeleton cx-skeleton-line"></div><div class="cx-skeleton cx-skeleton-line"></div><div class="cx-skeleton cx-skeleton-line"></div></div>
+          <div class="cx-card-body" id="birthday-list">
+            <div class="cx-skeleton cx-skeleton-line"></div>
+            <div class="cx-skeleton cx-skeleton-line"></div>
+            <div class="cx-skeleton cx-skeleton-line"></div>
+          </div>
         </section>
       </main>
       <footer class="app-footer" id="footer-root"></footer>
@@ -40,4 +74,5 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script type="module" src="../assets/js/global/main.js"></script>
 </body>
+
 </html>

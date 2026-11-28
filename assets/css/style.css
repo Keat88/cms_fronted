@@ -538,6 +538,7 @@ html[data-bs-theme="dark"] .btn-icon.danger:hover {
   color: var(--cx-primary);
 }
 
+/* filer  */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -554,7 +555,27 @@ html[data-bs-theme="dark"] .btn-icon.danger:hover {
   flex: 1 1 230px;
   max-width: 360px;
 }
+.filter-controls {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.filter-controls .form-select {
+  flex: 1 1 150px;
+  min-width: 140px;
+}
+.filter-bar .filter-select {
+  flex: 0 1 150px;
+  width: auto;
+}
+@media (max-width: 575.98px) {
+  .filter-controls .form-select {
+    flex: 1 1 100%;
+  }
+}
 
+/* endfilter  */
 .table-responsive-cx {
   width: 100%;
   overflow-x: auto;

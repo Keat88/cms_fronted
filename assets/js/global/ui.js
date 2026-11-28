@@ -14,7 +14,6 @@ const authStatusDefaults = {
   success: { title: 'Success', message: 'You are all set.' },
   fail: { title: 'Sign in failed', message: 'Please try again.' }
 };
-
 export function closeAuthModal() {
   const root = document.getElementById('auth-modal-root');
   if (authModalKeyHandler) {
@@ -42,7 +41,6 @@ export function showAuthModal(type, options = {}) {
     root.id = 'auth-modal-root';
     document.body.appendChild(root);
   }
-
   root.innerHTML = `
     <div class="auth-status-backdrop" data-auth-type="${type}">
       <div class="auth-status-card" role="dialog" aria-modal="true" aria-labelledby="auth-status-title" aria-describedby="auth-status-message">
@@ -53,7 +51,6 @@ export function showAuthModal(type, options = {}) {
       </div>
     </div>
   `;
-
   document.body.classList.add('auth-modal-open');
   const element = root.querySelector('.auth-status-backdrop');
   const closeButton = element.querySelector('.auth-status-close');
