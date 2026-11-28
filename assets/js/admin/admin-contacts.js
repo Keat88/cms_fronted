@@ -1,6 +1,6 @@
-import { mockApi } from './api.js';
-import { emptyState, openModal } from './ui.js';
-import { createDisposer, debounce, escapeHtml, formatDate, initials, paginate } from './utils.js';
+import { mockApi } from '../global/api.js';
+import { emptyState, openModal } from '../global/ui.js';
+import { createDisposer, debounce, escapeHtml, formatDate, initials, paginate } from '../global/utils.js';
 
 let user = null;
 let contacts = [];

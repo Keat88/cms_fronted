@@ -1,7 +1,7 @@
-import { mockApi } from './api.js';
+import { mockApi } from '../global/api.js';
 import { openContactDetailModal } from './contact-detail.js';
-import { emptyState, toast } from './ui.js';
-import { debounce, escapeHtml, initials } from './utils.js';
+import { emptyState, toast } from '../global/ui.js';
+import { debounce, escapeHtml, initials } from '../global/utils.js';
 
 let user = null;
 let favorites = [];

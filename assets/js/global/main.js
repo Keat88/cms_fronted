@@ -1,19 +1,19 @@
 import { initAccountPage } from './account.js';
-import { initAdminContacts } from './admin-contacts.js';
-import { initAdminDashboard } from './admin-dashboard.js';
-import { initAdminUsers } from './admin-users.js';
+import { initAdminContacts } from '../admin/admin-contacts.js';
+import { initAdminDashboard } from '../admin/admin-dashboard.js';
+import { initAdminUsers } from '../admin/admin-users.js';
 import { requireRole } from './auth-guard.js';
 import { mountShell, updateActiveNav } from './components.js';
 import { initNavigation } from './navigation.js';
 import { initSettingsPage } from './settings.js';
 import { initShellInteractions } from './shell.js';
 import { initTheme } from './theme.js';
-import { initUserBirthdays } from './user-birthdays.js';
-import { initUserCategories } from './user-categories.js';
-import { initUserContacts } from './user-contacts.js';
-import { initUserDashboard } from './user-dashboard.js';
-import { initUserFavorites } from './user-favorites.js';
-import { initUserNotes } from './user-notes.js';
+import { initUserBirthdays } from '../user/user-birthdays.js';
+import { initUserCategories } from '../user/user-categories.js';
+import { initUserContacts } from '../user/user-contacts.js';
+import { initUserDashboard } from '../user/user-dashboard.js';
+import { initUserFavorites } from '../user/user-favorites.js';
+import { initUserNotes } from '../user/user-notes.js';
 import { escapeHtml } from './utils.js';
 
 const initializers = {

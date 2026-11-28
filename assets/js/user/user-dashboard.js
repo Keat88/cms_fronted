@@ -1,6 +1,6 @@
-import { mockApi } from './api.js';
+import { mockApi } from '../global/api.js';
 import { openContactDetailModal } from './contact-detail.js';
-import { escapeHtml, formatDate, initials, relativeTime } from './utils.js';
+import { escapeHtml, formatDate, initials, relativeTime } from '../global/utils.js';
 
 let user = null;
 

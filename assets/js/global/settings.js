@@ -1,6 +1,8 @@
 import { mockApi } from './api.js';
-import { confirmDialog, toast } from './ui.js';
+import { confirmDialog, showAuthModal, toast } from './ui.js';
 import { getTheme, refreshThemeIcon, setTheme } from './theme.js';
+
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export async function initSettingsPage(user) {
   const role = user.role;
@@ -62,9 +64,26 @@ export async function initSettingsPage(user) {
       message: 'This restores the sample users, contacts and notes, and signs you out.',
       confirmLabel: 'Reset demo',
       onConfirm: async () => {
-        mockApi.resetDemoData();
-        await mockApi.logout();
-        window.location.href = '../auth/login.html';
+        showAuthModal('loading', {
+          title: 'Resetting demo data',
+          message: 'Preparing a fresh workspace…'
+        });
+        try {
+          mockApi.resetDemoData();
+          await Promise.all([mockApi.logout(), wait(500)]);
+          showAuthModal('success', {
+            title: 'Reset complete',
+            message: 'Demo data is restored. Redirecting to sign in…'
+          });
+          await wait(800);
+          window.location.href = '../auth/login.html';
+        } catch (error) {
+          showAuthModal('fail', {
+            title: 'Reset failed',
+            message: error.message
+          });
+          return false;
+        }
       }
     });
   });

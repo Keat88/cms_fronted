@@ -1,5 +1,5 @@
-import { openModal } from './ui.js';
-import { escapeHtml, formatDate, initials, nextBirthday } from './utils.js';
+import { openModal } from '../global/ui.js';
+import { escapeHtml, formatDate, initials, nextBirthday } from '../global/utils.js';
 
 export function openContactDetailModal(contact, categories = []) {
   if (!contact) return;

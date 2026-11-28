@@ -1,6 +1,6 @@
-import { avatarFor, mockApi } from './api.js';
-import { confirmDialog, emptyState, openModal, statusBadge, toast } from './ui.js';
-import { debounce, escapeHtml, formatDate, paginate } from './utils.js';
+import { avatarFor, mockApi } from '../global/api.js';
+import { confirmDialog, emptyState, openModal, statusBadge, toast } from '../global/ui.js';
+import { debounce, escapeHtml, formatDate, paginate } from '../global/utils.js';
 
 let user = null;
 let users = [];

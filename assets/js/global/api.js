@@ -1,7 +1,7 @@
 import { escapeHtml, initials, nextBirthday, sortByDate, uid } from './utils.js';
 
 const STORAGE_KEY = 'connectly.mock.v1';
-const DEMO_PASSWORD = 'demo1234';
+const DEMO_PASSWORD = 'keat003';
 
 function seedState() {
   const now = new Date();

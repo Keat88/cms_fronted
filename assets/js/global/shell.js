@@ -1,10 +1,11 @@
 import { mockApi } from './api.js';
 import { escapeHtml, relativeTime } from './utils.js';
-import { toast } from './ui.js';
+import { showAuthModal, toast } from './ui.js';
 import { cycleTheme, refreshThemeIcon } from './theme.js';
 import { navigateTo } from './navigation.js';
 
 let initialized = false;
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function notificationMarkup(notification) {
   return `
@@ -63,8 +64,26 @@ export function initShellInteractions(user) {
 
   document.querySelectorAll('[data-action="logout"]').forEach((button) => {
     button.addEventListener('click', async () => {
-      await mockApi.logout();
-      window.location.href = new URL('../auth/login.html', window.location.href).href;
+      button.disabled = true;
+      showAuthModal('loading', {
+        title: 'Signing out',
+        message: 'Ending your session safely…'
+      });
+      try {
+        await Promise.all([mockApi.logout(), wait(500)]);
+        showAuthModal('success', {
+          title: 'Signed out',
+          message: 'You have been signed out. Redirecting to sign in…'
+        });
+        await wait(800);
+        window.location.href = new URL('../auth/login.html', window.location.href).href;
+      } catch (error) {
+        showAuthModal('fail', {
+          title: 'Sign out failed',
+          message: error.message
+        });
+        button.disabled = false;
+      }
     });
   });
 

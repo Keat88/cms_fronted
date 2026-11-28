@@ -1119,3 +1119,78 @@ html[data-bs-theme="dark"] .badge-pending {
     transition-duration: 0.01ms !important;
   }
 }
+
+body.auth-modal-open {
+  overflow: hidden;
+}
+
+.auth-status-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(8, 24, 18, 0.5);
+  backdrop-filter: blur(3px);
+}
+
+.auth-status-card {
+  position: relative;
+  width: min(100%, 340px);
+  padding: 2rem 1.5rem 1.75rem;
+  text-align: center;
+  background: var(--cx-card);
+  border: 1px solid var(--cx-border);
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+}
+
+.auth-status-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--cx-muted);
+}
+
+.auth-status-close:hover {
+  background: var(--cx-light-emerald);
+  color: var(--cx-primary-dark);
+}
+
+.auth-status-icon {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 1rem;
+}
+
+.auth-status-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.auth-status-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.35rem;
+}
+
+.auth-status-message {
+  color: var(--cx-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+html[data-bs-theme="dark"] .auth-status-backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}

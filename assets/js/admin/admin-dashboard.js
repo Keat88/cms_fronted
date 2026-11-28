@@ -1,6 +1,6 @@
-import { avatarFor, mockApi } from './api.js';
-import { statusBadge } from './ui.js';
-import { escapeHtml, formatDate, relativeTime } from './utils.js';
+import { avatarFor, mockApi } from '../global/api.js';
+import { statusBadge } from '../global/ui.js';
+import { escapeHtml, formatDate, relativeTime } from '../global/utils.js';
 
 let user = null;
 

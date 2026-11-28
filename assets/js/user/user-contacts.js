@@ -1,7 +1,7 @@
-import { mockApi } from './api.js';
+import { mockApi } from '../global/api.js';
 import { openContactDetailModal } from './contact-detail.js';
-import { confirmDialog, emptyState, openModal, toast } from './ui.js';
-import { createDisposer, debounce, escapeHtml, formatDate, initials, isValidEmail, paginate } from './utils.js';
+import { confirmDialog, emptyState, openModal, toast } from '../global/ui.js';
+import { createDisposer, debounce, escapeHtml, formatDate, initials, isValidEmail, paginate } from '../global/utils.js';
 
 let user = null;
 let contacts = [];

@@ -1,6 +1,77 @@
 import { escapeHtml } from './utils.js';
 
 let activeModal = null;
+let authModalKeyHandler = null;
+
+const authStatusIcons = {
+  loading: new URL('../../svg/loading.svg', import.meta.url).href,
+  success: new URL('../../svg/Success.svg', import.meta.url).href,
+  fail: new URL('../../svg/fail.svg', import.meta.url).href
+};
+
+const authStatusDefaults = {
+  loading: { title: 'Please wait', message: 'Signing you in…' },
+  success: { title: 'Success', message: 'You are all set.' },
+  fail: { title: 'Sign in failed', message: 'Please try again.' }
+};
+
+export function closeAuthModal() {
+  const root = document.getElementById('auth-modal-root');
+  if (authModalKeyHandler) {
+    document.removeEventListener('keydown', authModalKeyHandler);
+    authModalKeyHandler = null;
+  }
+  if (!root) return;
+  root.innerHTML = '';
+  document.body.classList.remove('auth-modal-open');
+}
+
+export function showAuthModal(type, options = {}) {
+  const icon = authStatusIcons[type];
+  if (!icon) return null;
+  closeAuthModal();
+
+  const defaults = authStatusDefaults[type];
+  const title = options.title || defaults.title;
+  const message = options.message || defaults.message;
+  const dismissible = options.dismissible ?? type === 'fail';
+
+  let root = document.getElementById('auth-modal-root');
+  if (!root) {
+    root = document.createElement('div');
+    root.id = 'auth-modal-root';
+    document.body.appendChild(root);
+  }
+
+  root.innerHTML = `
+    <div class="auth-status-backdrop" data-auth-type="${type}">
+      <div class="auth-status-card" role="dialog" aria-modal="true" aria-labelledby="auth-status-title" aria-describedby="auth-status-message">
+        ${dismissible ? '<button type="button" class="auth-status-close" aria-label="Close"><i class="bi bi-x-lg"></i></button>' : ''}
+        <div class="auth-status-icon"><img src="${icon}" alt=""></div>
+        <h5 class="auth-status-title" id="auth-status-title">${escapeHtml(title)}</h5>
+        <p class="auth-status-message" id="auth-status-message">${escapeHtml(message)}</p>
+      </div>
+    </div>
+  `;
+
+  document.body.classList.add('auth-modal-open');
+  const element = root.querySelector('.auth-status-backdrop');
+  const closeButton = element.querySelector('.auth-status-close');
+
+  if (dismissible) {
+    closeButton.addEventListener('click', closeAuthModal);
+    element.addEventListener('click', (event) => {
+      if (event.target === element) closeAuthModal();
+    });
+    authModalKeyHandler = (event) => {
+      if (event.key === 'Escape') closeAuthModal();
+    };
+    document.addEventListener('keydown', authModalKeyHandler);
+    closeButton.focus();
+  }
+
+  return element;
+}
 
 export function toast(message, type = 'success', title = '') {
   const root = document.getElementById('toast-root');

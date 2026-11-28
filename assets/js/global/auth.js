@@ -1,7 +1,18 @@
 import { mockApi } from './api.js';
 import { initTheme } from './theme.js';
-import { toast } from './ui.js';
+import { showAuthModal, toast } from './ui.js';
 import { isValidEmail } from './utils.js';
+
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function withMinimumLoading(promise, ms = 650) {
+  const [result] = await Promise.all([
+    promise.then((value) => ({ ok: true, value }), (error) => ({ ok: false, error })),
+    wait(ms)
+  ]);
+  if (!result.ok) throw result.error;
+  return result.value;
+}
 
 function showFieldError(input, message) {
   input.classList.add('is-invalid-cx');
@@ -13,6 +24,7 @@ function showFieldError(input, message) {
 }
 
 function clearField(input) {
+  if (!input) return;
   input.classList.remove('is-invalid-cx');
   const target = document.getElementById(`${input.id}-error`);
   if (target) {
@@ -23,7 +35,9 @@ function clearField(input) {
 
 function setButtonLoading(button, loading, label) {
   button.disabled = loading;
-  button.innerHTML = loading ? '<span class="spinner-border spinner-border-sm me-2"></span>Please wait…' : label;
+  button.innerHTML = loading
+    ? '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Please wait…'
+    : label;
 }
 
 function initPasswordToggles() {
@@ -43,6 +57,15 @@ function redirectForRole(user) {
   window.location.href = user.role === 'ADMIN' ? '../admin/dashboard.html' : '../user/dashboard.html';
 }
 
+async function showSuccessAndRedirect(user, message) {
+  showAuthModal('success', {
+    title: 'Sign in successful',
+    message: `${message} Redirecting to your dashboard…`
+  });
+  await wait(900);
+  redirectForRole(user);
+}
+
 function initLogin() {
   const form = document.getElementById('login-form');
   if (!form) return;
@@ -55,7 +78,7 @@ function initLogin() {
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    [email, password].forEach(clearField);
+    [email, password].forEach((input) => clearField(input));
     let valid = true;
     if (!isValidEmail(email.value)) {
       showFieldError(email, 'Enter a valid email address.');
@@ -68,13 +91,19 @@ function initLogin() {
     if (!valid) return;
 
     setButtonLoading(button, true, originalLabel);
+    showAuthModal('loading', {
+      title: 'Signing you in',
+      message: 'Checking your account details…'
+    });
     try {
-      const user = await mockApi.login(email.value, password.value);
-      toast(`Welcome back, ${user.name.split(' ')[0]}.`, 'success', 'Signed in');
-      redirectForRole(user);
+      const user = await withMinimumLoading(mockApi.login(email.value, password.value));
+      await showSuccessAndRedirect(user, `Welcome back, ${user.name.split(' ')[0]}.`);
     } catch (error) {
       showFieldError(password, error.message);
-      toast(error.message, 'error', 'Sign in failed');
+      showAuthModal('fail', {
+        title: 'Sign in failed',
+        message: error.message
+      });
     } finally {
       setButtonLoading(button, false, originalLabel);
     }
@@ -97,7 +126,7 @@ function initRegister() {
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    [name, email, password, confirm, terms].forEach(clearField);
+    [name, email, password, confirm, terms].forEach((input) => clearField(input));
     let valid = true;
     if (name.value.trim().length < 2) {
       showFieldError(name, 'Enter your full name.');
@@ -168,8 +197,9 @@ function initForgot() {
     try {
       await mockApi.requestPasswordReset(email.value);
       success.classList.remove('d-none');
-      successText.textContent = `If ${email.value} is registered, reset instructions would be sent there. This demo does not send email.`;
-      toast('Account found. No email was sent in this demo.', 'success', 'Request received');
+      successText.textContent = `We confirmed ${email.value.trim()}. This demo does not send email.`;
+      toast('Account confirmed. No email was sent in this demo.', 'success', 'Request received');
+      email.value = '';
     } catch (error) {
       showFieldError(email, error.message);
       toast(error.message, 'error', 'Request failed');
@@ -181,15 +211,23 @@ function initForgot() {
 
 function initDemoButtons() {
   document.querySelectorAll('[data-demo-role]').forEach((button) => {
+    const originalLabel = button.innerHTML;
     button.addEventListener('click', async () => {
-      button.disabled = true;
+      setButtonLoading(button, true, originalLabel);
+      showAuthModal('loading', {
+        title: 'Signing you in',
+        message: 'Opening your demo workspace…'
+      });
       try {
-        const user = await mockApi.loginAsDemo(button.dataset.demoRole);
-        toast(`Signed in as ${user.name}.`, 'success', 'Demo access');
-        redirectForRole(user);
+        const user = await withMinimumLoading(mockApi.loginAsDemo(button.dataset.demoRole), 450);
+        await showSuccessAndRedirect(user, `Signed in as ${user.name}.`);
       } catch (error) {
-        toast(error.message, 'error', 'Demo access failed');
-        button.disabled = false;
+        showAuthModal('fail', {
+          title: 'Demo access failed',
+          message: error.message
+        });
+      } finally {
+        setButtonLoading(button, false, originalLabel);
       }
     });
   });

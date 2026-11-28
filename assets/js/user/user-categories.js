@@ -1,6 +1,6 @@
-import { mockApi } from './api.js';
-import { confirmDialog, emptyState, openModal, toast } from './ui.js';
-import { escapeHtml, formatDate } from './utils.js';
+import { mockApi } from '../global/api.js';
+import { confirmDialog, emptyState, openModal, toast } from '../global/ui.js';
+import { escapeHtml, formatDate } from '../global/utils.js';
 
 let user = null;
 let categories = [];

@@ -1,6 +1,6 @@
-import { mockApi } from './api.js';
-import { confirmDialog, emptyState, openModal, toast } from './ui.js';
-import { escapeHtml, relativeTime } from './utils.js';
+import { mockApi } from '../global/api.js';
+import { confirmDialog, emptyState, openModal, toast } from '../global/ui.js';
+import { escapeHtml, relativeTime } from '../global/utils.js';
 
 let user = null;
 let notes = [];
