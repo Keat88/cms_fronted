@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Contacts · Connectly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-root"></div>
+    <div class="app-main-wrap">
+      <header class="app-topbar" id="topbar-root"></header>
+      <main class="app-content" id="page-content" data-page="user-contacts" data-role="USER" data-title="My Contacts" data-subtitle="Contact directory">
+        <div class="page-heading d-flex flex-wrap justify-content-between align-items-end gap-2">
+          <div><h1>My contacts</h1><p>Manage the people and organizations in your workspace.</p></div>
+          <button type="button" class="btn btn-cx" data-action="new-contact"><i class="bi bi-plus-lg me-2"></i>Add contact</button>
+        </div>
+
+        <section class="cx-card">
+          <div class="filter-bar">
+            <div class="filter-search"><div class="input-group"><span class="input-group-text bg-transparent border-end-0 text-cx-muted"><i class="bi bi-search"></i></span><input type="search" class="form-control border-start-0" id="contact-search" placeholder="Search contacts…" aria-label="Search contacts"></div></div>
+            <select class="form-select" id="category-filter" aria-label="Filter by category"><option value="all">All categories</option></select>
+            <select class="form-select" id="favorite-filter" aria-label="Filter by favorite"><option value="all">All contacts</option><option value="yes">Favorites only</option><option value="no">Not favorites</option></select>
+            <select class="form-select" id="sort-filter" aria-label="Sort contacts"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="name">Name A–Z</option></select>
+            <span class="text-cx-muted ms-auto" id="contact-result-count" style="font-size:.78rem"></span>
+          </div>
+          <div class="table-responsive-cx" id="contacts-table"><div class="p-3"><div class="cx-skeleton cx-skeleton-line"></div><div class="cx-skeleton cx-skeleton-line"></div><div class="cx-skeleton cx-skeleton-line"></div></div></div>
+          <div class="cx-card-footer d-flex justify-content-between align-items-center">
+            <span class="text-cx-muted" id="contacts-page-info" style="font-size:.78rem"></span>
+            <ul class="pagination pagination-cx pagination-sm mb-0" id="contacts-pagination"></ul>
+          </div>
+        </section>
+      </main>
+      <footer class="app-footer" id="footer-root"></footer>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../assets/js/main.js"></script>
+</body>
+</html>
