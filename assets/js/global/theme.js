@@ -1,13 +1,12 @@
-const STORAGE_KEY = 'connectly.theme';
+
+import { getData, saveData, THEME_STORAGE_KEY } from '../data/storage.js';
+
+const validThemes = ['light', 'dark', 'auto'];
 const darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
 function readTheme() {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    return ['light', 'dark', 'auto'].includes(stored) ? stored : 'light';
-  } catch (error) {
-    return 'light';
-  }
+  const stored = getData(THEME_STORAGE_KEY, 'light');
+  return validThemes.includes(stored) ? stored : 'light';
 }
 
 let currentTheme = readTheme();
@@ -20,7 +19,9 @@ function effectiveTheme() {
 function applyTheme() {
   document.documentElement.setAttribute('data-bs-theme', effectiveTheme());
   refreshThemeIcon();
-  window.dispatchEvent(new CustomEvent('cx:themechange', { detail: { theme: currentTheme, effective: effectiveTheme() } }));
+  window.dispatchEvent(new CustomEvent('cx:themechange', {
+    detail: { theme: currentTheme, effective: effectiveTheme() },
+  }));
 }
 
 export function initTheme() {
@@ -37,13 +38,9 @@ export function getTheme() {
 }
 
 export function setTheme(theme) {
-  if (!['light', 'dark', 'auto'].includes(theme)) return currentTheme;
+  if (!validThemes.includes(theme)) return currentTheme;
   currentTheme = theme;
-  try {
-    localStorage.setItem(STORAGE_KEY, theme);
-  } catch (error) {
-    return currentTheme;
-  }
+  saveData(THEME_STORAGE_KEY, theme);
   applyTheme();
   return currentTheme;
 }

@@ -1,9 +1,7 @@
 import { mockApi } from "./api.js";
 import { initTheme } from "./theme.js";
-import { showAuthModal, toast } from "./ui.js";
-import { isValidEmail } from "./utils.js";
-
-const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+import { showAuthModal, toast } from "./components/ui.js";
+import { isValidEmail, wait } from "./utils.js";
 
 async function withMinimumLoading(promise, ms = 650) {
   const [result] = await Promise.all([

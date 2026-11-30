@@ -1,4 +1,5 @@
 :root {
+  /* this pornt i take it for wheiet mode  */
   --cx-primary: #059669;
   --cx-primary-dark: #064e3b;
   --cx-forest: #12372a;
@@ -17,6 +18,7 @@
 }
 
 html[data-bs-theme="dark"] {
+  /* this color cchange when dakr mode  */
   --cx-primary: #10b981;
   --cx-primary-dark: #34d399;
   --cx-light-emerald: rgba(16, 185, 129, 0.16);
@@ -580,6 +582,8 @@ html[data-bs-theme="dark"] .btn-icon.danger:hover {
   width: 100%;
   overflow-x: auto;
 }
+
+/* ues for style table  */
 .cx-table {
   width: 100%;
   border-collapse: separate;
@@ -627,6 +631,9 @@ html[data-bs-theme="dark"] .btn-icon.danger:hover {
   color: var(--cx-muted);
 }
 
+
+
+/* use for profile image  */
 .avatar {
   width: 38px;
   height: 38px;
@@ -668,6 +675,8 @@ html[data-bs-theme="dark"] .btn-icon.danger:hover {
   margin-left: 0;
 }
 
+
+/* use for stage  */
 .badge-cx {
   display: inline-flex;
   align-items: center;
@@ -751,6 +760,8 @@ html[data-bs-theme="dark"] .badge-pending {
   font-size: 0.73rem;
 }
 
+
+/* for page birstday */
 .birthday-item {
   display: flex;
   align-items: center;
@@ -784,6 +795,8 @@ html[data-bs-theme="dark"] .badge-pending {
   border-color: var(--cx-primary);
 }
 
+
+/* for contackt  */
 .contact-grid {
   display: grid;
   gap: 1rem;
@@ -856,6 +869,8 @@ html[data-bs-theme="dark"] .badge-pending {
   border-radius: 50%;
   background: var(--cx-primary);
 }
+
+/* for page note */
 .note-card {
   height: 100%;
 }
@@ -916,6 +931,7 @@ html[data-bs-theme="dark"] .badge-pending {
   }
 }
 
+/* for pagenation  */
 .pagination-cx .page-link {
   border-color: var(--cx-border);
   color: var(--cx-muted);
@@ -932,6 +948,8 @@ html[data-bs-theme="dark"] .badge-pending {
   display: grid;
   place-items: center;
 }
+
+/* for loagin  */
 .cx-nav-state-inner {
   width: min(420px, 100%);
   text-align: center;
@@ -951,6 +969,11 @@ html[data-bs-theme="dark"] .badge-pending {
   margin-bottom: 1rem;
 }
 
+
+
+
+/* this is for show when click success  */
+/* we can install it from github if use everyone know react js  */
 .cx-toast-stack {
   position: fixed;
   right: 1.25rem;
@@ -981,6 +1004,9 @@ html[data-bs-theme="dark"] .badge-pending {
   margin-bottom: 0.15rem;
 }
 
+
+
+/* for modal  */
 .modal-cx .modal-content {
   border: 1px solid var(--cx-border);
   border-radius: var(--cx-radius);
@@ -997,6 +1023,8 @@ html[data-bs-theme="dark"] .badge-pending {
   font-weight: 800;
   font-size: 1rem;
 }
+
+
 .dropdown-cx-menu {
   border-color: var(--cx-border);
   border-radius: 12px;
@@ -1036,6 +1064,9 @@ html[data-bs-theme="dark"] .badge-pending {
 .launch-card {
   width: min(430px, 100%);
 }
+
+
+/* loading page too  */
 .cx-loading-line {
   width: 160px;
   height: 5px;
@@ -1075,6 +1106,8 @@ html[data-bs-theme="dark"] .badge-pending {
   height: 1px;
   background: var(--cx-border);
 }
+
+/* for repsonse sive device by u want  */
 
 @media (max-width: 991.98px) {
   .app-main-wrap {

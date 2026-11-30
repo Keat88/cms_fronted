@@ -1,52 +1,80 @@
-import { escapeHtml } from './utils.js';
+import { escapeHtml } from "../utils.js";
 
 const adminNav = [
-  { section: 'Overview', items: [
-    { href: 'dashboard.html', icon: 'bi-grid-1x2', label: 'Dashboard' },
-    { href: 'users.html', icon: 'bi-people', label: 'User Management' },
-    { href: 'contacts.html', icon: 'bi-person-lines-fill', label: 'All Contacts' }
-  ] },
-  { section: 'Account', items: [
-    { href: 'profile.html', icon: 'bi-person-circle', label: 'My Profile' },
-    { href: 'settings.html', icon: 'bi-sliders2', label: 'System Settings' }
-  ] }
+  {
+    section: "Overview",
+    items: [
+      { href: "dashboard.html", icon: "bi-grid-1x2", label: "Dashboard" },
+      { href: "users.html", icon: "bi-people", label: "User Management" },
+      {
+        href: "contacts.html",
+        icon: "bi-person-lines-fill",
+        label: "All Contacts",
+      },
+    ],
+  },
+  {
+    section: "Account",
+    items: [
+      { href: "profile.html", icon: "bi-person-circle", label: "My Profile" },
+      { href: "settings.html", icon: "bi-sliders2", label: "System Settings" },
+    ],
+  },
 ];
 
 const userNav = [
-  { section: 'Workspace', items: [
-    { href: 'dashboard.html', icon: 'bi-grid-1x2', label: 'Dashboard' },
-    { href: 'contacts.html', icon: 'bi-person-lines-fill', label: 'My Contacts' },
-    { href: 'favorites.html', icon: 'bi-star', label: 'Favorites' },
-    { href: 'categories.html', icon: 'bi-tags', label: 'Categories' },
-    { href: 'notes.html', icon: 'bi-journal-text', label: 'Notes' },
-    { href: 'birthdays.html', icon: 'bi-cake2', label: 'Birthday Reminder' }
-  ] },
-  { section: 'Account', items: [
-    { href: 'profile.html', icon: 'bi-person-circle', label: 'My Profile' },
-    { href: 'settings.html', icon: 'bi-sliders2', label: 'Settings' }
-  ] }
+  {
+    section: "Workspace",
+    items: [
+      { href: "dashboard.html", icon: "bi-grid-1x2", label: "Dashboard" },
+      {
+        href: "contacts.html",
+        icon: "bi-person-lines-fill",
+        label: "My Contacts",
+      },
+      { href: "favorites.html", icon: "bi-star", label: "Favorites" },
+      { href: "categories.html", icon: "bi-tags", label: "Categories" },
+      { href: "notes.html", icon: "bi-journal-text", label: "Notes" },
+      { href: "birthdays.html", icon: "bi-cake2", label: "Birthday Reminder" },
+    ],
+  },
+  {
+    section: "Account",
+    items: [
+      { href: "profile.html", icon: "bi-person-circle", label: "My Profile" },
+      { href: "settings.html", icon: "bi-sliders2", label: "Settings" },
+    ],
+  },
 ];
 
 function navMarkup(user) {
-  const groups = user.role === 'ADMIN' ? adminNav : userNav;
-  const current = window.location.pathname.split('/').pop() || 'dashboard.html';
-  return groups.map((group) => `
+  const groups = user.role === "ADMIN" ? adminNav : userNav;
+  const current = window.location.pathname.split("/").pop() || "dashboard.html";
+  return groups
+    .map(
+      (group) => `
     <div class="sidebar-section">
       <div class="sidebar-section-title">${group.section}</div>
       <nav class="side-nav" aria-label="${escapeHtml(group.section)}">
-        ${group.items.map((item) => `
-          <a class="side-nav-link ${item.href === current ? 'active' : ''}" href="${item.href}" data-spa-link ${item.href === current ? 'aria-current="page"' : ''}>
+        ${group.items
+          .map(
+            (item) => `
+          <a class="side-nav-link ${item.href === current ? "active" : ""}" href="${item.href}" data-spa-link ${item.href === current ? 'aria-current="page"' : ""}>
             <i class="bi ${item.icon}" aria-hidden="true"></i>
             <span>${item.label}</span>
           </a>
-        `).join('')}
+        `,
+          )
+          .join("")}
       </nav>
     </div>
-  `).join('');
+  `,
+    )
+    .join("");
 }
 
 function sidebarMarkup(user, offcanvas = false) {
-  const id = offcanvas ? 'mobileSidebarLabel' : 'desktopSidebarLabel';
+  const id = offcanvas ? "mobileSidebarLabel" : "desktopSidebarLabel";
   return `
     <div class="brand">
       <div class="brand-mark"><i class="bi bi-diagram-3-fill"></i></div>
@@ -55,7 +83,7 @@ function sidebarMarkup(user, offcanvas = false) {
     ${navMarkup(user)}
     <div class="sidebar-footer">
       <div class="sidebar-user">
-        ${user.avatar ? `<img class="avatar avatar-sm" src="${escapeHtml(user.avatar)}" alt="${escapeHtml(user.name)}">` : `<span class="avatar avatar-sm">${escapeHtml((user.name || 'U').slice(0, 2).toUpperCase())}</span>`}
+        ${user.avatar ? `<img class="avatar avatar-sm" src="${escapeHtml(user.avatar)}" alt="${escapeHtml(user.name)}">` : `<span class="avatar avatar-sm">${escapeHtml((user.name || "U").slice(0, 2).toUpperCase())}</span>`}
         <div class="min-w-0">
           <strong class="text-truncate d-block">${escapeHtml(user.name)}</strong>
           <small>${escapeHtml(user.role)}</small>
@@ -71,13 +99,14 @@ function sidebarMarkup(user, offcanvas = false) {
 
 function profileButtonContent(user) {
   return `
-    ${user.avatar ? `<img class="avatar" src="${escapeHtml(user.avatar)}" alt="${escapeHtml(user.name)}">` : `<span class="avatar">${escapeHtml((user.name || 'U').slice(0, 2).toUpperCase())}</span>`}
+    ${user.avatar ? `<img class="avatar" src="${escapeHtml(user.avatar)}" alt="${escapeHtml(user.name)}">` : `<span class="avatar">${escapeHtml((user.name || "U").slice(0, 2).toUpperCase())}</span>`}
     <i class="bi bi-chevron-down small text-cx-muted d-none d-sm-inline"></i>
   `;
 }
 
 function topbarMarkup(user, title, subtitle) {
-  const crumb = user.role === 'ADMIN' ? 'Admin workspace' : 'Personal workspace';
+  const crumb =
+    user.role === "ADMIN" ? "Admin workspace" : "Personal workspace";
   return `
     <div class="topbar-left">
       <button type="button" class="topbar-icon d-lg-none" data-action="toggle-sidebar" aria-label="Open navigation">
@@ -85,7 +114,7 @@ function topbarMarkup(user, title, subtitle) {
       </button>
       <div class="min-w-0">
         <div class="topbar-title text-truncate" id="topbar-title">${escapeHtml(title)}</div>
-        <div class="topbar-subtitle d-none d-sm-block" id="topbar-subtitle">${escapeHtml(crumb)} · ${escapeHtml(subtitle || 'Connectly')}</div>
+        <div class="topbar-subtitle d-none d-sm-block" id="topbar-subtitle">${escapeHtml(crumb)} · ${escapeHtml(subtitle || "Connectly")}</div>
       </div>
     </div>
     <div class="topbar-right">
@@ -123,8 +152,8 @@ function topbarMarkup(user, title, subtitle) {
               <strong class="d-block profile-menu-name">${escapeHtml(user.name)}</strong>
               <small class="text-cx-muted profile-menu-email">${escapeHtml(user.email)}</small>
             </div>
-            <a class="dropdown-item" href="${user.role === 'ADMIN' ? '../admin/profile.html' : '../user/profile.html'}" data-spa-link><i class="bi bi-person me-2"></i>My Profile</a>
-            <a class="dropdown-item" href="${user.role === 'ADMIN' ? '../admin/settings.html' : '../user/settings.html'}" data-spa-link><i class="bi bi-sliders2 me-2"></i>Settings</a>
+            <a class="dropdown-item" href="${user.role === "ADMIN" ? "../admin/profile.html" : "../user/profile.html"}" data-spa-link><i class="bi bi-person me-2"></i>My Profile</a>
+            <a class="dropdown-item" href="${user.role === "ADMIN" ? "../admin/settings.html" : "../user/settings.html"}" data-spa-link><i class="bi bi-sliders2 me-2"></i>Settings</a>
             <div class="dropdown-divider"></div>
             <button type="button" class="dropdown-item" data-action="logout"><i class="bi bi-box-arrow-left me-2"></i>Log out</button>
           </div>
@@ -144,9 +173,9 @@ function footerMarkup() {
 }
 
 export function mountShell({ user, title, subtitle }) {
-  const sidebarRoot = document.getElementById('sidebar-root');
-  const topbarRoot = document.getElementById('topbar-root');
-  const footerRoot = document.getElementById('footer-root');
+  const sidebarRoot = document.getElementById("sidebar-root");
+  const topbarRoot = document.getElementById("topbar-root");
+  const footerRoot = document.getElementById("footer-root");
 
   if (sidebarRoot) {
     sidebarRoot.innerHTML = `
@@ -163,17 +192,17 @@ export function mountShell({ user, title, subtitle }) {
   }
   if (footerRoot) footerRoot.innerHTML = footerMarkup();
 
-  if (!document.getElementById('toast-root')) {
-    const toastRoot = document.createElement('div');
-    toastRoot.id = 'toast-root';
-    toastRoot.className = 'cx-toast-stack';
-    toastRoot.setAttribute('aria-live', 'polite');
+  if (!document.getElementById("toast-root")) {
+    const toastRoot = document.createElement("div");
+    toastRoot.id = "toast-root";
+    toastRoot.className = "cx-toast-stack";
+    toastRoot.setAttribute("aria-live", "polite");
     document.body.appendChild(toastRoot);
   }
 
-  if (!document.getElementById('modal-root')) {
-    const modalRoot = document.createElement('div');
-    modalRoot.id = 'modal-root';
+  if (!document.getElementById("modal-root")) {
+    const modalRoot = document.createElement("div");
+    modalRoot.id = "modal-root";
     document.body.appendChild(modalRoot);
   }
 
@@ -182,47 +211,51 @@ export function mountShell({ user, title, subtitle }) {
 }
 
 export function updateActiveNav(pathname = window.location.pathname) {
-  const current = pathname.split('?')[0].split('/').pop() || 'dashboard.html';
-  document.querySelectorAll('#sidebar-root [data-spa-link]').forEach((link) => {
-    const href = link.getAttribute('href') || '';
-    const target = href.split('?')[0].split('/').pop();
+  const current = pathname.split("?")[0].split("/").pop() || "dashboard.html";
+  document.querySelectorAll("#sidebar-root [data-spa-link]").forEach((link) => {
+    const href = link.getAttribute("href") || "";
+    const target = href.split("?")[0].split("/").pop();
     const active = target === current;
-    link.classList.toggle('active', active);
+    link.classList.toggle("active", active);
     if (active) {
-      link.setAttribute('aria-current', 'page');
+      link.setAttribute("aria-current", "page");
     } else {
-      link.removeAttribute('aria-current');
+      link.removeAttribute("aria-current");
     }
   });
 }
 
-export function updateShellTitles(title, subtitle = '') {
-  const root = document.getElementById('topbar-root');
-  const crumb = root?.dataset.role === 'ADMIN' ? 'Admin workspace' : 'Personal workspace';
-  const titleEl = document.getElementById('topbar-title');
-  const subtitleEl = document.getElementById('topbar-subtitle');
+export function updateShellTitles(title, subtitle = "") {
+  const root = document.getElementById("topbar-root");
+  const crumb =
+    root?.dataset.role === "ADMIN" ? "Admin workspace" : "Personal workspace";
+  const titleEl = document.getElementById("topbar-title");
+  const subtitleEl = document.getElementById("topbar-subtitle");
   if (titleEl) titleEl.textContent = title;
-  if (subtitleEl) subtitleEl.textContent = subtitle ? `${crumb} · ${subtitle}` : crumb;
+  if (subtitleEl)
+    subtitleEl.textContent = subtitle ? `${crumb} · ${subtitle}` : crumb;
   document.title = `${title} · Connectly`;
 }
 
 export function updateShellUser(user) {
-  document.querySelectorAll('#sidebar-root .sidebar-user').forEach((container) => {
-    const avatar = container.querySelector('.avatar');
-    const name = container.querySelector('strong');
-    const role = container.querySelector('small');
-    if (avatar) {
-      avatar.outerHTML = user.avatar
-        ? `<img class="avatar avatar-sm" src="${escapeHtml(user.avatar)}" alt="${escapeHtml(user.name)}">`
-        : `<span class="avatar avatar-sm">${escapeHtml((user.name || 'U').slice(0, 2).toUpperCase())}</span>`;
-    }
-    if (name) name.textContent = user.name;
-    if (role) role.textContent = user.role;
-  });
-  const button = document.getElementById('profileDropdown');
+  document
+    .querySelectorAll("#sidebar-root .sidebar-user")
+    .forEach((container) => {
+      const avatar = container.querySelector(".avatar");
+      const name = container.querySelector("strong");
+      const role = container.querySelector("small");
+      if (avatar) {
+        avatar.outerHTML = user.avatar
+          ? `<img class="avatar avatar-sm" src="${escapeHtml(user.avatar)}" alt="${escapeHtml(user.name)}">`
+          : `<span class="avatar avatar-sm">${escapeHtml((user.name || "U").slice(0, 2).toUpperCase())}</span>`;
+      }
+      if (name) name.textContent = user.name;
+      if (role) role.textContent = user.role;
+    });
+  const button = document.getElementById("profileDropdown");
   if (button) button.innerHTML = profileButtonContent(user);
-  const menuName = document.querySelector('.profile-menu-name');
-  const menuEmail = document.querySelector('.profile-menu-email');
+  const menuName = document.querySelector(".profile-menu-name");
+  const menuEmail = document.querySelector(".profile-menu-email");
   if (menuName) menuName.textContent = user.name;
   if (menuEmail) menuEmail.textContent = user.email;
 }

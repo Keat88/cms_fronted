@@ -1,12 +1,11 @@
-import { escapeHtml } from './utils.js';
+import { escapeHtml } from '../utils.js';
 
 let activeModal = null;
 let authModalKeyHandler = null;
-
 const authStatusIcons = {
-  loading: new URL('../../svg/loading.svg', import.meta.url).href,
-  success: new URL('../../svg/Success.svg', import.meta.url).href,
-  fail: new URL('../../svg/fail.svg', import.meta.url).href
+  loading: new URL('../../../svg/loading.svg', import.meta.url).href,
+  success: new URL('../../../svg/Success.svg', import.meta.url).href,
+  fail: new URL('../../../svg/fail.svg', import.meta.url).href
 };
 
 const authStatusDefaults = {
@@ -204,5 +203,5 @@ export function statusBadge(status) {
     PENDING: ['badge-pending', 'Pending']
   };
   const [className, label] = map[normalized] || ['badge-inactive', normalized || 'Unknown'];
-  return `<span class="badge-cx ${className}"><i class="bi bi-circle-fill" style="font-size:.4rem"></i>${label}</span>`;
+  return `<span class="badge-cx ${className}"><i class="bi bi-circle-fill" style="font-size:.4rem"></i>${escapeHtml(label)}</span>`;
 }
