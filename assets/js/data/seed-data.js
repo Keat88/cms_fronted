@@ -1,7 +1,7 @@
 
 // This step i using js  , I don't wanna change it to json . It's object  for recived data from backend 
 export const STATE_VERSION = 2;
-export const PASSWORD_ADMIN = "keat2007";
+export const PASSWORD_ADMIN = "reanotjes001";
 export const PASSWORD_USER = "lyheak2008";
 export function createDefaultSettings() {
   return {
