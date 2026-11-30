@@ -22,30 +22,30 @@
 
         <div class="row g-3">
           <div class="col-12 col-lg-4">
-            <section class="cx-card text-center p-4 h-100">
+            <section class="app-card text-center p-4 h-100">
               <div class="mx-auto mb-3 position-relative" style="width:104px">
                 <img id="profile-photo" class="avatar avatar-xl d-none" alt="Profile photo">
                 <span id="avatar-initials" class="avatar avatar-xl">AR</span>
               </div>
               <h2 id="profile-summary-name" class="mb-1" style="font-size:1.05rem">Amina Rahman</h2>
-              <div id="profile-summary-email" class="text-cx-muted mb-2" style="font-size:.8rem">admin@connectly.app</div>
-              <span id="profile-summary-role" class="badge-cx badge-active">ADMIN</span>
+              <div id="profile-summary-email" class="text-app-muted mb-2" style="font-size:.8rem">admin@connectly.app</div>
+              <span id="profile-summary-role" class="badge-app badge-active">ADMIN</span>
               <hr class="my-4">
-              <div class="d-flex justify-content-between mb-2" style="font-size:.8rem"><span class="text-cx-muted">Account type</span><strong id="account-role">ADMIN</strong></div>
-              <div class="d-flex justify-content-between mb-2" style="font-size:.8rem"><span class="text-cx-muted">Member since</span><strong id="account-created">—</strong></div>
-              <div class="d-flex justify-content-between" style="font-size:.8rem"><span class="text-cx-muted">Workspace</span><strong>Connectly</strong></div>
+              <div class="d-flex justify-content-between mb-2" style="font-size:.8rem"><span class="text-app-muted">Account type</span><strong id="account-role">ADMIN</strong></div>
+              <div class="d-flex justify-content-between mb-2" style="font-size:.8rem"><span class="text-app-muted">Member since</span><strong id="account-created">—</strong></div>
+              <div class="d-flex justify-content-between" style="font-size:.8rem"><span class="text-app-muted">Workspace</span><strong>Connectly</strong></div>
               <div class="d-grid gap-2 mt-4">
-                <label class="btn btn-cx-outline mb-0" for="photo-input"><i class="bi bi-camera me-2"></i>Change photo</label>
+                <label class="btn btn-app-outline mb-0" for="photo-input"><i class="bi bi-camera me-2"></i>Change photo</label>
                 <input type="file" id="photo-input" class="d-none" accept="image/*">
-                <button type="button" class="btn btn-cx-soft" id="remove-photo"><i class="bi bi-trash3 me-2"></i>Remove photo</button>
+                <button type="button" class="btn btn-app-soft" id="remove-photo"><i class="bi bi-trash3 me-2"></i>Remove photo</button>
               </div>
             </section>
           </div>
 
           <div class="col-12 col-lg-8">
-            <section class="cx-card h-100">
-              <div class="cx-card-header"><h2>Personal information</h2><i class="bi bi-person-badge text-cx-primary"></i></div>
-              <div class="cx-card-body">
+            <section class="app-card h-100">
+              <div class="app-card-header"><h2>Personal information</h2><i class="bi bi-person-badge text-app-primary"></i></div>
+              <div class="app-card-body">
                 <form id="profile-form" novalidate>
                   <div class="row g-3">
                     <div class="col-md-6">
@@ -75,35 +75,35 @@
                       <textarea class="form-control" id="profile-bio" rows="3"></textarea>
                     </div>
                   </div>
-                  <div class="d-flex justify-content-end mt-4"><button class="btn btn-cx" type="submit"><i class="bi bi-check2-circle me-2"></i>Save changes</button></div>
+                  <div class="d-flex justify-content-end mt-4"><button class="btn btn-app" type="submit"><i class="bi bi-check2-circle me-2"></i>Save changes</button></div>
                 </form>
               </div>
             </section>
           </div>
         </div>
 
-        <section class="cx-card mt-3">
-          <div class="cx-card-header"><h2>Change password</h2><i class="bi bi-key text-cx-primary"></i></div>
-          <div class="cx-card-body">
+        <section class="app-card mt-3">
+          <div class="app-card-header"><h2>Change password</h2><i class="bi bi-key text-app-primary"></i></div>
+          <div class="app-card-body">
             <form id="password-form" novalidate>
               <div class="row g-3 align-items-start">
                 <div class="col-md-4">
                   <label class="form-label" for="current-password">Current password</label>
-                  <div class="input-group-cx"><input class="form-control" type="password" id="current-password" autocomplete="current-password"><button class="password-toggle" type="button" data-password-toggle="current-password" aria-label="Show password"><i class="bi bi-eye"></i></button></div>
+                  <div class="input-group-app"><input class="form-control" type="password" id="current-password" autocomplete="current-password"><button class="password-toggle" type="button" data-password-toggle="current-password" aria-label="Show password"><i class="bi bi-eye"></i></button></div>
                   <div class="field-error" id="current-password-error"></div>
                 </div>
                 <div class="col-md-4">
                   <label class="form-label" for="new-password">New password</label>
-                  <div class="input-group-cx"><input class="form-control" type="password" id="new-password" autocomplete="new-password"><button class="password-toggle" type="button" data-password-toggle="new-password" aria-label="Show password"><i class="bi bi-eye"></i></button></div>
+                  <div class="input-group-app"><input class="form-control" type="password" id="new-password" autocomplete="new-password"><button class="password-toggle" type="button" data-password-toggle="new-password" aria-label="Show password"><i class="bi bi-eye"></i></button></div>
                   <div class="field-error" id="new-password-error"></div>
                 </div>
                 <div class="col-md-4">
                   <label class="form-label" for="confirm-new-password">Confirm new password</label>
-                  <div class="input-group-cx"><input class="form-control" type="password" id="confirm-new-password" autocomplete="new-password"><button class="password-toggle" type="button" data-password-toggle="confirm-new-password" aria-label="Show password"><i class="bi bi-eye"></i></button></div>
+                  <div class="input-group-app"><input class="form-control" type="password" id="confirm-new-password" autocomplete="new-password"><button class="password-toggle" type="button" data-password-toggle="confirm-new-password" aria-label="Show password"><i class="bi bi-eye"></i></button></div>
                   <div class="field-error" id="confirm-new-password-error"></div>
                 </div>
               </div>
-              <div class="d-flex justify-content-end mt-3"><button class="btn btn-cx-outline" type="submit"><i class="bi bi-shield-lock me-2"></i>Update password</button></div>
+              <div class="d-flex justify-content-end mt-3"><button class="btn btn-app-outline" type="submit"><i class="bi bi-shield-lock me-2"></i>Update password</button></div>
             </form>
           </div>
         </section>

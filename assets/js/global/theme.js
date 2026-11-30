@@ -19,7 +19,7 @@ function effectiveTheme() {
 function applyTheme() {
   document.documentElement.setAttribute('data-bs-theme', effectiveTheme());
   refreshThemeIcon();
-  window.dispatchEvent(new CustomEvent('cx:themechange', {
+  window.dispatchEvent(new CustomEvent('app:themechange', {
     detail: { theme: currentTheme, effective: effectiveTheme() },
   }));
 }

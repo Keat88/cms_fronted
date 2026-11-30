@@ -53,13 +53,14 @@ a {
 .fw-800 {
   font-weight: 800;
 }
-.text-cx-muted {
+
+.text-app-muted {
   color: var(--muted) !important;
 }
-.text-cx-primary {
+.text-app-primary {
   color: var(--primary) !important;
 }
-.bg-cx-soft {
+.bg-app-soft {
   background: var(--light-emerald) !important;
 }
 
@@ -350,13 +351,14 @@ a {
   margin-bottom: 0;
 }
 
-.cx-card {
+.app-card {
+
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
-.cx-card-header {
+.app-card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -364,17 +366,17 @@ a {
   padding: 1.05rem 1.25rem;
   border-bottom: 1px solid var(--border);
 }
-.cx-card-header h2,
-.cx-card-header h3 {
+.app-card-header h2,
+.app-card-header h3 {
   font-size: 1rem;
   font-weight: 800;
   margin: 0;
   letter-spacing: -0.01em;
 }
-.cx-card-body {
+.app-card-body {
   padding: 1.25rem;
 }
-.cx-card-footer {
+.app-card-footer {
   padding: 0.85rem 1.25rem;
   border-top: 1px solid var(--border);
 }
@@ -424,7 +426,7 @@ a {
   font-weight: 700;
 }
 
-.btn-cx {
+.btn-app {
   --bs-btn-color: #fff;
   --bs-btn-bg: var(--primary);
   --bs-btn-border-color: var(--primary);
@@ -439,7 +441,8 @@ a {
   border-radius: 10px;
   box-shadow: 0 6px 16px rgba(5, 150, 105, 0.17);
 }
-.btn-cx-outline {
+
+.btn-app-outline {
   --bs-btn-color: var(--primary-dark);
   --bs-btn-border-color: var(--border);
   --bs-btn-hover-color: var(--primary-dark);
@@ -449,7 +452,8 @@ a {
   font-weight: 700;
   border-radius: 10px;
 }
-.btn-cx-soft {
+
+.btn-app-soft {
   --bs-btn-color: var(--primary-dark);
   --bs-btn-bg: var(--light-emerald);
   --bs-btn-border-color: transparent;
@@ -515,17 +519,17 @@ html[data-bs-theme="dark"] .btn-icon.danger:hover {
 .field-error.show {
   display: block;
 }
-.is-invalid-cx {
+.is-invalid-app {
   border-color: #dc2626 !important;
 }
 
-.input-group-cx {
+.input-group-app {
   position: relative;
 }
-.input-group-cx .form-control {
+.input-group-app .form-control {
   padding-right: 2.6rem;
 }
-.input-group-cx .password-toggle {
+.input-group-app .password-toggle {
   position: absolute;
   right: 0.35rem;
   top: 50%;
@@ -536,7 +540,7 @@ html[data-bs-theme="dark"] .btn-icon.danger:hover {
   padding: 0.35rem 0.5rem;
   z-index: 3;
 }
-.input-group-cx .password-toggle:hover {
+.input-group-app .password-toggle:hover {
   color: var(--primary);
 }
 
@@ -578,19 +582,19 @@ html[data-bs-theme="dark"] .btn-icon.danger:hover {
 }
 
 /* endfilter  */
-.table-responsive-cx {
+.table-responsive-app {
   width: 100%;
   overflow-x: auto;
 }
 
 /* ues for style table  */
-.cx-table {
+.app-table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
   font-size: 0.85rem;
 }
-.cx-table th {
+.app-table th {
   padding: 0.8rem 1rem;
   font-size: 0.68rem;
   letter-spacing: 0.1em;
@@ -601,18 +605,20 @@ html[data-bs-theme="dark"] .btn-icon.danger:hover {
   border-bottom: 1px solid var(--border);
   white-space: nowrap;
 }
-.cx-table td {
+.app-table td {
   padding: 0.9rem 1rem;
   border-bottom: 1px solid var(--border);
   vertical-align: middle;
 }
-.cx-table tbody tr:last-child td {
+.app-table tbody tr:last-child td {
   border-bottom: 0;
 }
-.cx-table tbody tr:hover {
+
+.app-table tbody tr:hover {
+
   background: color-mix(in srgb, var(--light-emerald) 30%, var(--card));
 }
-.cx-table .cell-actions {
+.app-table .cell-actions {
   display: flex;
   gap: 0.35rem;
   justify-content: flex-end;
@@ -677,7 +683,7 @@ html[data-bs-theme="dark"] .btn-icon.danger:hover {
 
 
 /* use for stage  */
-.badge-cx {
+.badge-app {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -880,11 +886,11 @@ html[data-bs-theme="dark"] .badge-pending {
   white-space: pre-wrap;
 }
 
-.cx-empty {
+.app-empty {
   text-align: center;
   padding: 2.75rem 1rem;
 }
-.cx-empty-icon {
+.app-empty-icon {
   width: 52px;
   height: 52px;
   margin: 0 auto 0.85rem;
@@ -895,19 +901,19 @@ html[data-bs-theme="dark"] .badge-pending {
   color: var(--primary-dark);
   font-size: 1.3rem;
 }
-.cx-empty h3 {
+.app-empty h3 {
   font-size: 0.98rem;
   font-weight: 800;
   margin-bottom: 0.3rem;
 }
-.cx-empty p {
+.app-empty p {
   font-size: 0.82rem;
   color: var(--muted);
   max-width: 340px;
   margin: 0 auto 1rem;
 }
 
-.cx-skeleton {
+.app-skeleton {
   background: linear-gradient(
     90deg,
     var(--border) 25%,
@@ -915,14 +921,14 @@ html[data-bs-theme="dark"] .badge-pending {
     var(--border) 75%
   );
   background-size: 200% 100%;
-  animation: cx-shimmer 1.2s linear infinite;
+  animation: app-shimmer 1.2s linear infinite;
   border-radius: 8px;
 }
-.cx-skeleton-line {
+.app-skeleton-line {
   height: 12px;
   margin-bottom: 0.65rem;
 }
-@keyframes cx-shimmer {
+@keyframes app-shimmer {
   from {
     background-position: 200% 0;
   }
@@ -932,38 +938,41 @@ html[data-bs-theme="dark"] .badge-pending {
 }
 
 /* for pagenation  */
-.pagination-cx .page-link {
+
+.pagination-app .page-link {
   border-color: var(--border);
   color: var(--muted);
   border-radius: 8px;
   font-size: 0.8rem;
 }
-.pagination-cx .page-item.active .page-link {
+.pagination-app .page-item.active .page-link {
+
   background: var(--primary);
   border-color: var(--primary);
 }
 
-.cx-nav-state {
+.app-nav-state {
   min-height: 55vh;
   display: grid;
   place-items: center;
 }
 
 /* for loagin  */
-.cx-nav-state-inner {
+.app-nav-state-inner {
   width: min(420px, 100%);
   text-align: center;
   padding: 2.5rem 1.5rem;
 }
-.cx-nav-state-inner .cx-loading-line {
+.app-nav-state-inner .app-loading-line {
   margin: 0 auto 1rem;
 }
-.cx-nav-state-inner h2 {
+.app-nav-state-inner h2 {
   font-size: 1.1rem;
   font-weight: 800;
   margin-bottom: 0.35rem;
 }
-.cx-nav-state-inner p {
+
+.app-nav-state-inner p {
   color: var(--muted);
   font-size: 0.85rem;
   margin-bottom: 1rem;
@@ -974,7 +983,7 @@ html[data-bs-theme="dark"] .badge-pending {
 
 /* this is for show when click success  */
 /* we can install it from github if use everyone know react js  */
-.cx-toast-stack {
+.app-toast-stack {
   position: fixed;
   right: 1.25rem;
   bottom: 1.25rem;
@@ -983,7 +992,8 @@ html[data-bs-theme="dark"] .badge-pending {
   gap: 0.6rem;
   max-width: min(360px, calc(100vw - 2.5rem));
 }
-.cx-toast {
+.app-toast {
+
   background: var(--card);
   border: 1px solid var(--border);
   border-left: 4px solid var(--primary);
@@ -992,13 +1002,13 @@ html[data-bs-theme="dark"] .badge-pending {
   padding: 0.8rem 0.95rem;
   font-size: 0.83rem;
 }
-.cx-toast.error {
+.app-toast.error {
   border-left-color: #dc2626;
 }
-.cx-toast.warning {
+.app-toast.warning {
   border-left-color: #f59e0b;
 }
-.cx-toast strong {
+.app-toast strong {
   display: block;
   font-size: 0.82rem;
   margin-bottom: 0.15rem;
@@ -1007,36 +1017,39 @@ html[data-bs-theme="dark"] .badge-pending {
 
 
 /* for modal  */
-.modal-cx .modal-content {
+.modal-app .modal-content {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
-.modal-cx .modal-header,
-.modal-cx .modal-footer {
+.modal-app .modal-header,
+.modal-app .modal-footer {
   padding: 1rem 1.25rem;
 }
-.modal-cx .modal-body {
+.modal-app .modal-body {
   padding: 1.25rem;
 }
-.modal-cx .modal-title {
+.modal-app .modal-title {
   font-weight: 800;
   font-size: 1rem;
 }
 
 
-.dropdown-cx-menu {
+
+.dropdown-app-menu {
+
   border-color: var(--border);
   border-radius: 12px;
   box-shadow: var(--shadow);
   padding: 0.4rem;
 }
-.dropdown-cx-menu .dropdown-item {
+.dropdown-app-menu .dropdown-item {
   border-radius: 8px;
   font-size: 0.83rem;
   padding: 0.5rem 0.65rem;
 }
-.dropdown-cx-menu .dropdown-item:hover {
+
+.dropdown-app-menu .dropdown-item:hover {
   background: var(--light-emerald);
   color: var(--primary-dark);
 }
@@ -1067,22 +1080,22 @@ html[data-bs-theme="dark"] .badge-pending {
 
 
 /* loading page too  */
-.cx-loading-line {
+.app-loading-line {
   width: 160px;
   height: 5px;
   background: var(--border);
   border-radius: 99px;
   overflow: hidden;
 }
-.cx-loading-line span {
+.app-loading-line span {
   display: block;
   width: 45%;
   height: 100%;
   background: var(--primary);
   border-radius: 99px;
-  animation: cx-loading 1s ease-in-out infinite alternate;
+  animation: app-loading 1s ease-in-out infinite alternate;
 }
-@keyframes cx-loading {
+@keyframes app-loading {
   from {
     transform: translateX(-100%);
   }
@@ -1157,10 +1170,10 @@ html[data-bs-theme="dark"] .badge-pending {
   .stat-value {
     font-size: 1.4rem;
   }
-  .cx-card-body {
+  .app-card-body {
     padding: 1rem;
   }
-  .cx-card-header {
+  .app-card-header {
     padding: 0.9rem 1rem;
   }
 }

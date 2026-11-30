@@ -100,7 +100,7 @@ function sidebarMarkup(user, offcanvas = false) {
 function profileButtonContent(user) {
   return `
     ${user.avatar ? `<img class="avatar" src="${escapeHtml(user.avatar)}" alt="${escapeHtml(user.name)}">` : `<span class="avatar">${escapeHtml((user.name || "U").slice(0, 2).toUpperCase())}</span>`}
-    <i class="bi bi-chevron-down small text-cx-muted d-none d-sm-inline"></i>
+    <i class="bi bi-chevron-down small text-app-muted d-none d-sm-inline"></i>
   `;
 }
 
@@ -120,7 +120,7 @@ function topbarMarkup(user, title, subtitle) {
     <div class="topbar-right">
       <div class="topbar-search d-none d-md-block">
         <div class="input-group topbar-search-group">
-          <span class="input-group-text bg-transparent border-end-0 text-cx-muted"><i class="bi bi-search" aria-hidden="true"></i></span>
+          <span class="input-group-text bg-transparent border-end-0 text-app-muted"><i class="bi bi-search" aria-hidden="true"></i></span>
           <input type="search" class="form-control border-start-0" id="topbar-search" placeholder="Search contacts…" aria-label="Search contacts">
         </div>
       </div>
@@ -133,13 +133,13 @@ function topbarMarkup(user, title, subtitle) {
             <i class="bi bi-bell" aria-hidden="true"></i>
             <span class="badge rounded-pill bg-danger notification-badge d-none" id="notification-count">0</span>
           </button>
-          <div class="dropdown-menu dropdown-menu-end dropdown-cx-menu notification-menu" aria-labelledby="notificationDropdown">
+          <div class="dropdown-menu dropdown-menu-end dropdown-app-menu notification-menu" aria-labelledby="notificationDropdown">
             <div class="d-flex align-items-center justify-content-between px-2 py-1">
               <strong class="notification-menu-title">Notifications</strong>
               <button type="button" class="btn btn-link btn-sm p-0 notification-mark-all" data-action="mark-all-read">Mark all read</button>
             </div>
             <div id="notification-list" class="notification-list px-1 py-1">
-              <div class="text-cx-muted small p-3 text-center">Loading…</div>
+              <div class="text-app-muted small p-3 text-center">Loading…</div>
             </div>
           </div>
         </div>
@@ -147,10 +147,10 @@ function topbarMarkup(user, title, subtitle) {
           <button class="topbar-profile" type="button" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
             ${profileButtonContent(user)}
           </button>
-          <div class="dropdown-menu dropdown-menu-end dropdown-cx-menu" aria-labelledby="profileDropdown">
+          <div class="dropdown-menu dropdown-menu-end dropdown-app-menu" aria-labelledby="profileDropdown">
             <div class="px-3 py-2 border-bottom mb-1">
               <strong class="d-block profile-menu-name">${escapeHtml(user.name)}</strong>
-              <small class="text-cx-muted profile-menu-email">${escapeHtml(user.email)}</small>
+              <small class="text-app-muted profile-menu-email">${escapeHtml(user.email)}</small>
             </div>
             <a class="dropdown-item" href="${user.role === "ADMIN" ? "../admin/profile.html" : "../user/profile.html"}" data-spa-link><i class="bi bi-person me-2"></i>My Profile</a>
             <a class="dropdown-item" href="${user.role === "ADMIN" ? "../admin/settings.html" : "../user/settings.html"}" data-spa-link><i class="bi bi-sliders2 me-2"></i>Settings</a>
@@ -195,7 +195,7 @@ export function mountShell({ user, title, subtitle }) {
   if (!document.getElementById("toast-root")) {
     const toastRoot = document.createElement("div");
     toastRoot.id = "toast-root";
-    toastRoot.className = "cx-toast-stack";
+    toastRoot.className = "app-toast-stack";
     toastRoot.setAttribute("aria-live", "polite");
     document.body.appendChild(toastRoot);
   }

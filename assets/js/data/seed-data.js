@@ -2,8 +2,9 @@
 // This step i using js  , I don't wanna change it to json . It's object  for recived data from backend 
 // This object i using Ai generate , beacuse for page i make array object only one. if write need to write again and again so just write one and ai generate together 
 export const STATE_VERSION = 2;
-export const DEMO_PASSWORD_ADMIN = "reanotjes001";
-export const DEMO_PASSWORD_USER = "lyheak2008";
+
+export const PASSWORD_ADMIN = "reanotjes001";
+export const PASSWORD_USER = "lyheak2008";
 export function createDefaultSettings() {
   return {
     theme: "light",
@@ -28,7 +29,7 @@ export function createSeedState() {
       id: "u-admin",
       name: "Keng Keat",
       email: "keatkeng88@gmail.com",
-      password: DEMO_PASSWORD_ADMIN,
+      password: PASSWORD_ADMIN,
       role: "ADMIN",
       status: "ACTIVE",
       phone: "+855 12 345 678",
@@ -42,7 +43,7 @@ export function createSeedState() {
       id: "u-1",
       name: "Ly Heak",
       email: "lyheak123@gmail.com",
-      password: DEMO_PASSWORD_USER,
+      password: PASSWORD_USER,
       role: "USER",
       status: "ACTIVE",
       phone: "+855 17 890 123",
@@ -56,7 +57,7 @@ export function createSeedState() {
       id: "u-2",
       name: "Bopha Keo",
       email: "bopha123@gmail.com",
-      password: DEMO_PASSWORD_USER,
+      password: PASSWORD_USER,
       role: "USER",
       status: "ACTIVE",
       phone: "+855 92 456 789",
@@ -70,7 +71,7 @@ export function createSeedState() {
       id: "u-3",
       name: "Visal Lim",
       email: "visal123@gmail.com",
-      password: DEMO_PASSWORD_USER,
+      password: PASSWORD_USER,
       role: "USER",
       status: "ACTIVE",
       phone: "+855 10 234 567",
@@ -84,7 +85,7 @@ export function createSeedState() {
       id: "u-4",
       name: "Sreyneang Tep",
       email: "sreyneang123@gmail.com",
-      password: DEMO_PASSWORD_USER,
+      password: PASSWORD_USER,
       role: "USER",
       status: "SUSPENDED",
       phone: "+855 89 678 901",
@@ -98,7 +99,7 @@ export function createSeedState() {
       id: "u-5",
       name: "Rithy Meas",
       email: "rithy123@gmail.com",
-      password: DEMO_PASSWORD_USER,
+      password: PASSWORD_USER,
       role: "USER",
       status: "ACTIVE",
       phone: "+855 77 321 654",

@@ -30,9 +30,9 @@ function hideOffcanvas() {
 
 function loadingMarkup() {
   return `
-    <div class="cx-nav-state">
-      <div class="cx-nav-state-inner">
-        <div class="cx-loading-line"><span></span></div>
+    <div class="app-nav-state">
+      <div class="app-nav-state-inner">
+        <div class="app-loading-line"><span></span></div>
         <h2>Loading page…</h2>
         <p>Preparing your workspace.</p>
       </div>
@@ -42,12 +42,12 @@ function loadingMarkup() {
 
 function errorMarkup(message, href) {
   return `
-    <div class="cx-nav-state">
-      <div class="cx-nav-state-inner cx-card">
-        <div class="cx-empty-icon mb-3"><i class="bi bi-exclamation-triangle"></i></div>
+    <div class="app-nav-state">
+      <div class="app-nav-state-inner app-card">
+        <div class="app-empty-icon mb-3"><i class="bi bi-exclamation-triangle"></i></div>
         <h2>This page could not be loaded</h2>
         <p>${escapeHtml(message || "Please try again.")}</p>
-        <button type="button" class="btn btn-cx" data-nav-retry="${escapeHtml(href)}"><i class="bi bi-arrow-clockwise me-2"></i>Try again</button>
+        <button type="button" class="btn btn-app" data-nav-retry="${escapeHtml(href)}"><i class="bi bi-arrow-clockwise me-2"></i>Try again</button>
       </div>
     </div>
   `;
@@ -150,7 +150,7 @@ export function initNavigation({ user, render }) {
       cleanup = (await render(imported, activeUser)) || (() => {});
       window.scrollTo(0, 0);
       window.dispatchEvent(
-        new CustomEvent("cx:navigated", {
+        new CustomEvent("app:navigated", {
           detail: { url: target.href, page: imported.dataset.page || "" },
         }),
       );

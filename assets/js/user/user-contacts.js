@@ -46,7 +46,7 @@ export async function initUserContacts(currentUser) {
       applyFilters();
     });
   });
-  disposer.add(window, "cx:search", (event) => {
+  disposer.add(window, "app:search", (event) => {
     document.getElementById("contact-search").value = event.detail.query;
     currentPage = 1;
     applyFilters();
@@ -151,7 +151,7 @@ function renderTable() {
       addButton.addEventListener("click", () => openContactModal());
   } else {
     body.innerHTML = `
-      <table class="cx-table">
+      <table class="app-table">
         <thead><tr><th>Contact</th><th>Phone / Email</th><th>Categories</th><th>Added</th><th class="text-end">Actions</th></tr></thead>
         <tbody>
           ${result.items
@@ -170,9 +170,9 @@ function renderTable() {
                             `<span class="tag-chip">${escapeHtml(label)}</span>`,
                         )
                         .join(" ")
-                    : '<span class="text-cx-muted" style="font-size:.78rem">—</span>'
+                    : '<span class="text-app-muted" style="font-size:.78rem">—</span>'
                 }</td>
-                <td class="text-cx-muted">${formatDate(contact.createdAt)}</td>
+                <td class="text-app-muted">${formatDate(contact.createdAt)}</td>
                 <td><div class="cell-actions">
                   <button type="button" class="btn btn-icon" data-view="${contact.id}" aria-label="View ${escapeHtml(contact.name)}"><i class="bi bi-eye"></i></button>
                   <button type="button" class="btn btn-icon" data-favorite="${contact.id}" aria-label="Toggle favorite for ${escapeHtml(contact.name)}"><i class="bi ${contact.favorite ? "bi-star-fill text-warning" : "bi-star"}"></i></button>
@@ -285,7 +285,7 @@ function contactFormBody(contact) {
           `,
                   )
                   .join("")
-              : '<span class="text-cx-muted" style="font-size:.8rem">No categories yet. Create one on the Categories page.</span>'
+              : '<span class="text-app-muted" style="font-size:.8rem">No categories yet. Create one on the Categories page.</span>'
           }
         </div>
       </div>
@@ -301,22 +301,22 @@ function openContactModal(contact = null) {
     onConfirm: async (modal) => {
       const nameInput = modal.querySelector("#contact-name");
       const emailInput = modal.querySelector("#contact-email");
-      nameInput.classList.remove("is-invalid-cx");
-      emailInput.classList.remove("is-invalid-cx");
+      nameInput.classList.remove("is-invalid-app");
+      emailInput.classList.remove("is-invalid-app");
       modal.querySelector("#contact-name-error").textContent = "";
       modal.querySelector("#contact-email-error").textContent = "";
 
       const name = nameInput.value.trim();
       const email = emailInput.value.trim();
       if (!name) {
-        nameInput.classList.add("is-invalid-cx");
+        nameInput.classList.add("is-invalid-app");
         modal.querySelector("#contact-name-error").textContent =
           "Full name is required.";
         nameInput.focus();
         return false;
       }
       if (email && !isValidEmail(email)) {
-        emailInput.classList.add("is-invalid-cx");
+        emailInput.classList.add("is-invalid-app");
         modal.querySelector("#contact-email-error").textContent =
           "Enter a valid email address.";
         emailInput.focus();

@@ -22,51 +22,51 @@
             <h1>System overview</h1>
             <p>A snapshot of everything happening across Connectly.</p>
           </div>
-          <div class="text-cx-muted" style="font-size:.78rem"><i class="bi bi-calendar3 me-1"></i><span id="today-label"></span></div>
+          <div class="text-app-muted" style="font-size:.78rem"><i class="bi bi-calendar3 me-1"></i><span id="today-label"></span></div>
         </div>
 
         <div class="row g-3 mb-3" id="admin-stats">
-          <div class="col-12 col-sm-6 col-xl-3"><div class="cx-card stat-card"><div class="cx-skeleton cx-skeleton-line" style="width:60%"></div><div class="cx-skeleton cx-skeleton-line" style="width:40%;height:28px"></div><div class="cx-skeleton cx-skeleton-line" style="width:75%"></div></div></div>
-          <div class="col-12 col-sm-6 col-xl-3"><div class="cx-card stat-card"><div class="cx-skeleton cx-skeleton-line" style="width:60%"></div><div class="cx-skeleton cx-skeleton-line" style="width:40%;height:28px"></div><div class="cx-skeleton cx-skeleton-line" style="width:75%"></div></div></div>
-          <div class="col-12 col-sm-6 col-xl-3"><div class="cx-card stat-card"><div class="cx-skeleton cx-skeleton-line" style="width:60%"></div><div class="cx-skeleton cx-skeleton-line" style="width:40%;height:28px"></div><div class="cx-skeleton cx-skeleton-line" style="width:75%"></div></div></div>
-          <div class="col-12 col-sm-6 col-xl-3"><div class="cx-card stat-card"><div class="cx-skeleton cx-skeleton-line" style="width:60%"></div><div class="cx-skeleton cx-skeleton-line" style="width:40%;height:28px"></div><div class="cx-skeleton cx-skeleton-line" style="width:75%"></div></div></div>
+          <div class="col-12 col-sm-6 col-xl-3"><div class="app-card stat-card"><div class="app-skeleton app-skeleton-line" style="width:60%"></div><div class="app-skeleton app-skeleton-line" style="width:40%;height:28px"></div><div class="app-skeleton app-skeleton-line" style="width:75%"></div></div></div>
+          <div class="col-12 col-sm-6 col-xl-3"><div class="app-card stat-card"><div class="app-skeleton app-skeleton-line" style="width:60%"></div><div class="app-skeleton app-skeleton-line" style="width:40%;height:28px"></div><div class="app-skeleton app-skeleton-line" style="width:75%"></div></div></div>
+          <div class="col-12 col-sm-6 col-xl-3"><div class="app-card stat-card"><div class="app-skeleton app-skeleton-line" style="width:60%"></div><div class="app-skeleton app-skeleton-line" style="width:40%;height:28px"></div><div class="app-skeleton app-skeleton-line" style="width:75%"></div></div></div>
+          <div class="col-12 col-sm-6 col-xl-3"><div class="app-card stat-card"><div class="app-skeleton app-skeleton-line" style="width:60%"></div><div class="app-skeleton app-skeleton-line" style="width:40%;height:28px"></div><div class="app-skeleton app-skeleton-line" style="width:75%"></div></div></div>
         </div>
 
         <div class="row g-3 mb-3">
           <div class="col-12 col-xl-7">
-            <section class="cx-card h-100">
-              <div class="cx-card-header">
+            <section class="app-card h-100">
+              <div class="app-card-header">
                 <h2>Recently registered users</h2>
-                <a class="btn btn-sm btn-cx-soft" href="users.html">View all <i class="bi bi-arrow-right ms-1"></i></a>
+                <a class="btn btn-sm btn-app-soft" href="users.html">View all <i class="bi bi-arrow-right ms-1"></i></a>
               </div>
-              <div class="table-responsive-cx" id="recent-users"><div class="p-3"><div class="cx-skeleton cx-skeleton-line"></div><div class="cx-skeleton cx-skeleton-line"></div><div class="cx-skeleton cx-skeleton-line"></div></div></div>
+              <div class="table-responsive-app" id="recent-users"><div class="p-3"><div class="app-skeleton app-skeleton-line"></div><div class="app-skeleton app-skeleton-line"></div><div class="app-skeleton app-skeleton-line"></div></div></div>
             </section>
           </div>
           <div class="col-12 col-xl-5">
-            <section class="cx-card h-100">
-              <div class="cx-card-header">
+            <section class="app-card h-100">
+              <div class="app-card-header">
                 <h2>Recently created contacts</h2>
-                <a class="btn btn-sm btn-cx-soft" href="contacts.html">View all <i class="bi bi-arrow-right ms-1"></i></a>
+                <a class="btn btn-sm btn-app-soft" href="contacts.html">View all <i class="bi bi-arrow-right ms-1"></i></a>
               </div>
-              <div id="recent-contacts" class="p-3 px-4"><div class="cx-skeleton cx-skeleton-line"></div><div class="cx-skeleton cx-skeleton-line"></div><div class="cx-skeleton cx-skeleton-line"></div></div>
+              <div id="recent-contacts" class="p-3 px-4"><div class="app-skeleton app-skeleton-line"></div><div class="app-skeleton app-skeleton-line"></div><div class="app-skeleton app-skeleton-line"></div></div>
             </section>
           </div>
         </div>
 
         <div class="row g-3">
           <div class="col-12 col-lg-7">
-            <section class="cx-card h-100">
-              <div class="cx-card-header"><h2>System health</h2><span class="badge-cx badge-active">Operational</span></div>
-              <div class="cx-card-body" id="system-health"></div>
+            <section class="app-card h-100">
+              <div class="app-card-header"><h2>System health</h2><span class="badge-app badge-active">Operational</span></div>
+              <div class="app-card-body" id="system-health"></div>
             </section>
           </div>
           <div class="col-12 col-lg-5">
-            <section class="cx-card h-100">
-              <div class="cx-card-header"><h2>Quick actions</h2></div>
-              <div class="cx-card-body d-grid gap-2">
-                <a class="btn btn-cx-outline text-start" href="users.html"><i class="bi bi-people me-2"></i>Manage registered users</a>
-                <a class="btn btn-cx-outline text-start" href="contacts.html"><i class="bi bi-person-lines-fill me-2"></i>Review all contacts</a>
-                <a class="btn btn-cx-outline text-start" href="settings.html"><i class="bi bi-sliders2 me-2"></i>Configure workspace settings</a>
+            <section class="app-card h-100">
+              <div class="app-card-header"><h2>Quick actions</h2></div>
+              <div class="app-card-body d-grid gap-2">
+                <a class="btn btn-app-outline text-start" href="users.html"><i class="bi bi-people me-2"></i>Manage registered users</a>
+                <a class="btn btn-app-outline text-start" href="contacts.html"><i class="bi bi-person-lines-fill me-2"></i>Review all contacts</a>
+                <a class="btn btn-app-outline text-start" href="settings.html"><i class="bi bi-sliders2 me-2"></i>Configure workspace settings</a>
                 <div class="alert alert-info mb-0 mt-2" style="font-size:.76rem"><i class="bi bi-info-circle me-2"></i>Admin access to contacts is read-only by design.</div>
               </div>
             </section>

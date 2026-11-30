@@ -38,7 +38,7 @@ function renderStats() {
   const today = birthdays.filter((item) => item.isToday).length;
   const week = birthdays.filter((item) => item.daysUntil <= 7).length;
   const stat = (label, value, icon, meta) => `
-    <div class="col-12 col-sm-6 col-xl-4"><div class="cx-card stat-card h-100">
+    <div class="col-12 col-sm-6 col-xl-4"><div class="app-card stat-card h-100">
       <div class="stat-top"><div class="stat-icon"><i class="bi ${icon}"></i></div></div>
       <div class="stat-value">${value}</div><div class="stat-label">${label}</div><div class="stat-meta">${meta}</div>
     </div></div>
@@ -101,10 +101,10 @@ function renderBirthdays() {
         </div>
         ${item.contact.photo ? `<img class="avatar" src="${escapeHtml(item.contact.photo)}" alt="">` : `<span class="avatar">${initials(item.name)}</span>`}
         <div class="min-w-0 flex-grow-1">
-          <strong class="d-block" style="font-size:.86rem">${escapeHtml(item.name)} ${item.isToday ? '<span class="badge-cx badge-pending ms-1">Today</span>' : ""}</strong>
-          <small class="text-cx-muted" style="font-size:.74rem">${escapeHtml(item.contact.company || "Personal contact")} · ${escapeHtml(item.formatted)}${item.age ? ` · turning ${item.age}` : ""}</small>
+          <strong class="d-block" style="font-size:.86rem">${escapeHtml(item.name)} ${item.isToday ? '<span class="badge-app badge-pending ms-1">Today</span>' : ""}</strong>
+          <small class="text-app-muted" style="font-size:.74rem">${escapeHtml(item.contact.company || "Personal contact")} · ${escapeHtml(item.formatted)}${item.age ? ` · turning ${item.age}` : ""}</small>
         </div>
-        <span class="badge-cx ${item.isToday ? "badge-active" : "badge-inactive"}">${item.isToday ? "Today" : item.daysUntil === 1 ? "Tomorrow" : `${item.daysUntil} days`}</span>
+        <span class="badge-app ${item.isToday ? "badge-active" : "badge-inactive"}">${item.isToday ? "Today" : item.daysUntil === 1 ? "Tomorrow" : `${item.daysUntil} days`}</span>
         <button type="button" class="btn btn-icon" data-birthday-contact="${item.id}" aria-label="View ${escapeHtml(item.name)}"><i class="bi bi-eye"></i></button>
       </div>
     `;

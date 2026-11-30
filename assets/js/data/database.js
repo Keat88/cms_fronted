@@ -16,8 +16,6 @@ import {
 import {
   createDefaultSettings,
   createSeedState,
-  DEMO_PASSWORD_ADMIN,
-  DEMO_PASSWORD_USER,
 } from './seed-data.js';
 
 function getSessionUserId(state) {
@@ -41,6 +39,7 @@ function requireUser() {
   return user;
 }
 
+
 function requireAdmin() {
   const user = requireUser();
   if (user.role !== 'ADMIN')
@@ -55,16 +54,12 @@ function requireOwner() {
   return user;
 }
 
-
-
-
 function requireSelf(userId) {
   const user = requireUser();
   if (user.id !== userId)
     throw new Error('You can only manage your own account.');
   return user;
 }
-
 
 
 
@@ -756,12 +751,6 @@ function validateNoteContact(state, note) {
   if (!contact || contact.ownerId !== note.ownerId)
     throw new Error('Contact not found.');
 }
-
-export const demoCredentials = {
-  admin: { email: 'keatkeng88@gmail.com', password: DEMO_PASSWORD_ADMIN },
-  user: { email: 'lyheak123@gmail.com', password: DEMO_PASSWORD_USER },
-};
-
 export function avatarFor(user, size = '') {
   const safeSize = escapeHtml(size);
   return user && user.avatar

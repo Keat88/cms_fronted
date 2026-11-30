@@ -38,7 +38,7 @@ export async function initAdminContacts(currentUser) {
     currentPage = 1;
     applyFilters();
   });
-  disposer.add(window, "cx:search", (event) => {
+  disposer.add(window, "app:search", (event) => {
     document.getElementById("contact-search").value = event.detail.query;
     currentPage = 1;
     applyFilters();
@@ -156,7 +156,7 @@ function renderTable() {
     });
   } else {
     body.innerHTML = `
-      <table class="cx-table">
+      <table class="app-table">
         <thead><tr><th>Contact</th><th>Contact details</th><th>Owner</th><th>Categories</th><th>Created</th><th class="text-end">Actions</th></tr></thead>
         <tbody>
           ${result.items
@@ -168,8 +168,8 @@ function renderTable() {
                 <td><div class="d-flex align-items-center gap-2">${contact.photo ? `<img class="avatar avatar-sm" src="${escapeHtml(contact.photo)}" alt="">` : `<span class="avatar avatar-sm">${initials(contact.name)}</span>`}<div><div class="table-title">${escapeHtml(contact.name)}</div><div class="table-subtitle">${escapeHtml(contact.company || "No company")}</div></div></div></td>
                 <td><div class="table-subtitle">${escapeHtml(contact.email || "—")}</div><div class="table-subtitle">${escapeHtml(contact.phone || "—")}</div></td>
                 <td><div class="table-title" style="font-size:.8rem">${escapeHtml(owner.name)}</div><div class="table-subtitle">${escapeHtml(owner.email)}</div></td>
-                <td>${labels.length ? labels.map((label) => `<span class="tag-chip">${escapeHtml(label)}</span>`).join(" ") : '<span class="text-cx-muted" style="font-size:.78rem">—</span>'}</td>
-                <td class="text-cx-muted">${formatDate(contact.createdAt)}</td>
+                <td>${labels.length ? labels.map((label) => `<span class="tag-chip">${escapeHtml(label)}</span>`).join(" ") : '<span class="text-app-muted" style="font-size:.78rem">—</span>'}</td>
+                <td class="text-app-muted">${formatDate(contact.createdAt)}</td>
                 <td><div class="cell-actions"><button type="button" class="btn btn-icon" data-view-contact="${contact.id}" aria-label="View ${escapeHtml(contact.name)}"><i class="bi bi-eye"></i></button></div></td>
               </tr>
             `;
@@ -218,7 +218,7 @@ function openContactDetails(contactId) {
     body: `
       <div class="d-flex align-items-center gap-3 mb-4">
         ${contact.photo ? `<img class="avatar avatar-lg" src="${escapeHtml(contact.photo)}" alt="">` : `<span class="avatar avatar-lg">${initials(contact.name)}</span>`}
-        <div><h3 class="mb-1">${escapeHtml(contact.name)}</h3><div class="text-cx-muted" style="font-size:.82rem">${escapeHtml(contact.company || "No company")}</div><span class="badge-cx badge-info">Owned by ${escapeHtml(owner.name)}</span></div>
+        <div><h3 class="mb-1">${escapeHtml(contact.name)}</h3><div class="text-app-muted" style="font-size:.82rem">${escapeHtml(contact.company || "No company")}</div><span class="badge-app badge-info">Owned by ${escapeHtml(owner.name)}</span></div>
       </div>
       <div class="row g-3 mb-3">
         <div class="col-md-6"><div class="contact-detail-row"><i class="bi bi-envelope"></i><span><small>Email</small>${escapeHtml(contact.email || "Not provided")}</span></div></div>
