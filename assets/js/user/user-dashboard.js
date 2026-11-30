@@ -11,7 +11,7 @@ export async function initUserDashboard(currentUser) {
 
 function statCard(label, value, icon, meta) {
   return `
-    <div class="cx-card stat-card h-100">
+    <div class="app-card stat-card h-100">
       <div class="stat-top"><div class="stat-icon"><i class="bi ${icon}"></i></div></div>
       <div class="stat-value">${value}</div>
       <div class="stat-label">${label}</div>
@@ -38,35 +38,35 @@ async function loadUserDashboard() {
 
     const recent = contacts.slice(0, 5);
     document.getElementById('recent-contacts').innerHTML = recent.length ? `
-      <table class="cx-table">
+      <table class="app-table">
         <thead><tr><th>Contact</th><th>Company</th><th>Added</th><th class="text-end">Actions</th></tr></thead>
         <tbody>
           ${recent.map((contact) => `
             <tr>
               <td><div class="d-flex align-items-center gap-2">${contact.photo ? `<img class="avatar avatar-sm" src="${escapeHtml(contact.photo)}" alt="">` : `<span class="avatar avatar-sm">${initials(contact.name)}</span>`}<div><div class="table-title">${escapeHtml(contact.name)}</div><div class="table-subtitle">${escapeHtml(contact.email || contact.phone || '')}</div></div></div></td>
-              <td class="text-cx-muted">${escapeHtml(contact.company || '—')}</td>
-              <td class="text-cx-muted">${relativeTime(contact.createdAt)}</td>
+              <td class="text-app-muted">${escapeHtml(contact.company || '—')}</td>
+              <td class="text-app-muted">${relativeTime(contact.createdAt)}</td>
               <td class="text-end"><button type="button" class="btn btn-icon" data-contact="${contact.id}" aria-label="View ${escapeHtml(contact.name)}"><i class="bi bi-eye"></i></button></td>
             </tr>
           `).join('')}
         </tbody>
       </table>
-    ` : '<div class="text-cx-muted text-center p-4" style="font-size:.82rem">No contacts yet. Add your first one to get started.</div>';
+    ` : '<div class="text-app-muted text-center p-4" style="font-size:.82rem">No contacts yet. Add your first one to get started.</div>';
 
     document.getElementById('dashboard-birthdays').innerHTML = birthdays.length ? birthdays.slice(0, 4).map((item) => `
       <div class="birthday-item">
         <div class="birthday-date ${item.isToday ? 'birthday-today' : ''}"><strong>${new Date(item.date).getUTCDate()}</strong><small>${new Intl.DateTimeFormat('en-US', { month: 'short' }).format(new Date(item.date))}</small></div>
-        <div class="min-w-0 flex-grow-1"><strong class="d-block" style="font-size:.82rem">${escapeHtml(item.name)}</strong><small class="text-cx-muted" style="font-size:.72rem">${item.isToday ? 'Today' : item.daysUntil === 1 ? 'Tomorrow' : `In ${item.daysUntil} days`}</small></div>
-        ${item.isToday ? '<span class="badge-cx badge-pending">Today</span>' : ''}
+        <div class="min-w-0 flex-grow-1"><strong class="d-block" style="font-size:.82rem">${escapeHtml(item.name)}</strong><small class="text-app-muted" style="font-size:.72rem">${item.isToday ? 'Today' : item.daysUntil === 1 ? 'Tomorrow' : `In ${item.daysUntil} days`}</small></div>
+        ${item.isToday ? '<span class="badge-app badge-pending">Today</span>' : ''}
       </div>
-    `).join('') : '<div class="text-cx-muted text-center py-4" style="font-size:.82rem">No birthdays in the next 30 days.</div>';
+    `).join('') : '<div class="text-app-muted text-center py-4" style="font-size:.82rem">No birthdays in the next 30 days.</div>';
 
     document.getElementById('dashboard-activity').innerHTML = activities.length ? activities.slice(0, 6).map((activity) => `
       <div class="activity-item">
         <div class="activity-icon"><i class="bi bi-${activity.type === 'delete' ? 'trash3' : activity.type === 'favorite' ? 'star' : activity.type === 'update' ? 'pencil' : 'person-plus'}"></i></div>
         <div><strong>${escapeHtml(activity.message)}</strong><small>${relativeTime(activity.createdAt)} · ${formatDate(activity.createdAt)}</small></div>
       </div>
-    `).join('') : '<div class="text-cx-muted text-center py-4" style="font-size:.82rem">Your activity will appear here.</div>';
+    `).join('') : '<div class="text-app-muted text-center py-4" style="font-size:.82rem">Your activity will appear here.</div>';
 
     document.querySelectorAll('[data-contact]').forEach((button) => {
       button.addEventListener('click', () => {
@@ -74,6 +74,6 @@ async function loadUserDashboard() {
       });
     });
   } catch (error) {
-    document.getElementById('user-stats').innerHTML = `<div class="col-12"><div class="cx-card cx-card-body text-danger">${escapeHtml(error.message)}</div></div>`;
+    document.getElementById('user-stats').innerHTML = `<div class="col-12"><div class="app-card app-card-body text-danger">${escapeHtml(error.message)}</div></div>`;
   }
 }

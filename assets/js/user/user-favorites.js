@@ -49,7 +49,7 @@ function renderFavorites() {
 
   const grid = document.getElementById("favorites-grid");
   if (!visible.length) {
-    grid.className = "cx-card";
+    grid.className = "app-card";
     grid.innerHTML = emptyState({
       icon: "bi-star",
       title: favorites.length ? "No matching favorites" : "No favorites yet",
@@ -70,7 +70,7 @@ function renderFavorites() {
         .filter(Boolean)
         .map((item) => item.name);
       return `
-      <article class="cx-card contact-tile">
+      <article class="app-card contact-tile">
         <div class="contact-tile-top">
           ${contact.photo ? `<img class="avatar" src="${escapeHtml(contact.photo)}" alt="">` : `<span class="avatar">${initials(contact.name)}</span>`}
           <i class="bi bi-star-fill text-warning fs-5"></i>
@@ -78,8 +78,8 @@ function renderFavorites() {
         <h3>${escapeHtml(contact.name)}</h3>
         <p>${escapeHtml(contact.company || "No company")}</p>
         <div class="mt-3" style="font-size:.78rem">
-          <div class="text-cx-muted mb-1"><i class="bi bi-envelope me-2"></i>${escapeHtml(contact.email || "—")}</div>
-          <div class="text-cx-muted"><i class="bi bi-telephone me-2"></i>${escapeHtml(contact.phone || "—")}</div>
+          <div class="text-app-muted mb-1"><i class="bi bi-envelope me-2"></i>${escapeHtml(contact.email || "—")}</div>
+          <div class="text-app-muted"><i class="bi bi-telephone me-2"></i>${escapeHtml(contact.phone || "—")}</div>
         </div>
         <div class="mt-3">${
           labels.length
@@ -93,8 +93,8 @@ function renderFavorites() {
             : ""
         }</div>
         <div class="contact-tile-actions">
-          <button type="button" class="btn btn-cx-soft btn-sm flex-fill" data-view="${contact.id}"><i class="bi bi-eye me-1"></i>View</button>
-          <button type="button" class="btn btn-cx-outline btn-sm flex-fill" data-remove="${contact.id}"><i class="bi bi-star me-1"></i>Remove</button>
+          <button type="button" class="btn btn-app-soft btn-sm flex-fill" data-view="${contact.id}"><i class="bi bi-eye me-1"></i>View</button>
+          <button type="button" class="btn btn-app-outline btn-sm flex-fill" data-remove="${contact.id}"><i class="bi bi-star me-1"></i>Remove</button>
         </div>
       </article>
     `;

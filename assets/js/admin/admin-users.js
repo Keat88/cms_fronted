@@ -36,7 +36,6 @@ export async function initAdminUsers(currentUser) {
   });
   await loadUsers();
 }
-
 async function loadUsers() {
   try {
     const [allUsers, contacts] = await Promise.all([
@@ -96,7 +95,7 @@ function renderTable() {
     });
   } else {
     body.innerHTML = `
-      <table class="cx-table">
+      <table class="app-table">
         <thead><tr><th>User</th><th>Role</th><th>Contacts</th><th>Joined</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
         <tbody>
           ${result.items
@@ -104,13 +103,13 @@ function renderTable() {
               (item) => `
             <tr>
               <td><div class="d-flex align-items-center gap-2">${avatarFor(item, "avatar-sm")}<div><div class="table-title">${escapeHtml(item.name)}</div><div class="table-subtitle">${escapeHtml(item.email)}</div></div></div></td>
-              <td><span class="badge-cx ${item.role === "ADMIN" ? "badge-info" : "badge-inactive"}">${escapeHtml(item.role)}</span></td>
+              <td><span class="badge-app ${item.role === "ADMIN" ? "badge-info" : "badge-inactive"}">${escapeHtml(item.role)}</span></td>
               <td>${contactCounts[item.id] || 0}</td>
-              <td class="text-cx-muted">${formatDate(item.joinedAt)}</td>
+              <td class="text-app-muted">${formatDate(item.joinedAt)}</td>
               <td>${statusBadge(item.status)}</td>
               <td><div class="cell-actions">
                 <button type="button" class="btn btn-icon" data-view-user="${item.id}" aria-label="View ${escapeHtml(item.name)}"><i class="bi bi-eye"></i></button>
-                ${item.role === "ADMIN" ? '<span class="badge-cx badge-inactive">Protected</span>' : `<button type="button" class="btn btn-icon" data-toggle-status="${item.id}" aria-label="Change status for ${escapeHtml(item.name)}"><i class="bi ${item.status === "ACTIVE" ? "bi-pause-circle" : "bi-play-circle"}"></i></button>`}
+                ${item.role === "ADMIN" ? '<span class="badge-app badge-inactive">Protected</span>' : `<button type="button" class="btn btn-icon" data-toggle-status="${item.id}" aria-label="Change status for ${escapeHtml(item.name)}"><i class="bi ${item.status === "ACTIVE" ? "bi-pause-circle" : "bi-play-circle"}"></i></button>`}
               </div></td>
             </tr>
           `,
@@ -188,7 +187,7 @@ function openUserDetails(userId) {
     body: `
       <div class="d-flex align-items-center gap-3 mb-4">
         ${avatarFor(target, "avatar-lg")}
-        <div><h3 class="mb-1">${escapeHtml(target.name)}</h3><div class="text-cx-muted" style="font-size:.82rem">${escapeHtml(target.email)}</div>${statusBadge(target.status)}</div>
+        <div><h3 class="mb-1">${escapeHtml(target.name)}</h3><div class="text-app-muted" style="font-size:.82rem">${escapeHtml(target.email)}</div>${statusBadge(target.status)}</div>
       </div>
       <div class="contact-detail-row"><i class="bi bi-person-badge"></i><span><small>Role</small>${escapeHtml(target.role)}</span></div>
       <div class="contact-detail-row"><i class="bi bi-telephone"></i><span><small>Phone</small>${escapeHtml(target.phone || "Not provided")}</span></div>

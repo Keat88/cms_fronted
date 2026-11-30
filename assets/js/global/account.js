@@ -6,7 +6,7 @@ import { formatDate, isValidEmail } from "./utils.js";
 function setError(inputId, message) {
   const input = document.getElementById(inputId);
   const error = document.getElementById(`${inputId}-error`);
-  if (input) input.classList.add("is-invalid-cx");
+  if (input) input.classList.add("is-invalid-app");
   if (error) {
     error.textContent = message;
     error.classList.add("show");
@@ -16,7 +16,7 @@ function setError(inputId, message) {
 function clearError(inputId) {
   const input = document.getElementById(inputId);
   const error = document.getElementById(`${inputId}-error`);
-  if (input) input.classList.remove("is-invalid-cx");
+  if (input) input.classList.remove("is-invalid-app");
   if (error) {
     error.textContent = "";
     error.classList.remove("show");

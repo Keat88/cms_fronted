@@ -61,7 +61,7 @@ async function boot() {
   try {
     navigation.setCleanup(await renderPage(main, user));
   } catch (error) {
-    main.innerHTML = `<div class="cx-nav-state"><div class="cx-nav-state-inner"><h2>Unable to load this page</h2><p>${escapeHtml(error.message)}</p></div></div>`;
+    main.innerHTML = `<div class="app-nav-state"><div class="app-nav-state-inner"><h2>Unable to load this page</h2><p>${escapeHtml(error.message)}</p></div></div>`;
   }
 }
 boot();

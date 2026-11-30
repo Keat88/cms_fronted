@@ -3,11 +3,12 @@
 // Every ponint step work with localStorage , i hope everyone try to understand this ponit 
 import { createSeedState, STATE_VERSION } from './seed-data.js';
 
-export const STORAGE_KEY = 'keat_token001_completethiswillfetchapimore';
-export const THEME_STORAGE_KEY = 'connectly.theme';
+export const STORAGE_KEY = 'data';
+export const THEME_STORAGE_KEY = 'theme';
 
 let fallbackState = null;
 
+// get from local storage
 export function getData(key, fallback = null) {
   try {
     const rawValue = localStorage.getItem(key);
@@ -22,6 +23,8 @@ export function getData(key, fallback = null) {
   }
 }
 
+// save to local storage
+
 export function saveData(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
@@ -31,6 +34,8 @@ export function saveData(key, value) {
   }
 }
 
+// remove from local storage , like token 
+
 export function removeData(key) {
   try {
     localStorage.removeItem(key);
@@ -39,6 +44,9 @@ export function removeData(key) {
     return false;
   }
 }
+
+
+// everything must be array object save to session storage , i reducue for fetch data from backend like cache on bakcend 
 
 function isUsableState(state) {
   const isObject = state !== null && typeof state === 'object';
@@ -54,6 +62,10 @@ function isUsableState(state) {
       state.session,
   );
 }
+
+
+
+// if ahs token get data from local storage 
 
 export function readState() {
   const stored = getData(STORAGE_KEY);
@@ -75,6 +87,7 @@ export function clearAppState() {
   fallbackState = null;
   return removeData(STORAGE_KEY);
 }
+
 
 
 

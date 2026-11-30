@@ -23,8 +23,8 @@ export function openContactDetailModal(contact, categories = []) {
         ${contact.photo ? `<img class="avatar avatar-lg" src="${escapeHtml(contact.photo)}" alt="">` : `<span class="avatar avatar-lg">${initials(contact.name)}</span>`}
         <div class="min-w-0">
           <h3 class="mb-1">${escapeHtml(contact.name)}</h3>
-          <div class="text-cx-muted" style="font-size:.82rem">${escapeHtml(contact.company || "No company")}</div>
-          ${contact.favorite ? '<span class="badge-cx badge-pending mt-1"><i class="bi bi-star-fill"></i>Favorite</span>' : ""}
+          <div class="text-app-muted" style="font-size:.82rem">${escapeHtml(contact.company || "No company")}</div>
+          ${contact.favorite ? '<span class="badge-app badge-pending mt-1"><i class="bi bi-star-fill"></i>Favorite</span>' : ""}
         </div>
       </div>
       <div class="row g-3">

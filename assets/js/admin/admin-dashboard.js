@@ -17,10 +17,10 @@ export async function initAdminDashboard(currentUser) {
 
 function statCard({ label, value, icon, meta, trend }) {
   return `
-    <div class="cx-card stat-card h-100">
+    <div class="app-card stat-card h-100">
       <div class="stat-top">
         <div class="stat-icon"><i class="bi ${icon}"></i></div>
-        ${trend ? `<span class="badge-cx ${trend.type}">${escapeHtml(trend.label)}</span>` : ""}
+        ${trend ? `<span class="badge-app ${trend.type}">${escapeHtml(trend.label)}</span>` : ""}
       </div>
       <div class="stat-value">${value}</div>
       <div class="stat-label">${escapeHtml(label)}</div>
@@ -45,7 +45,7 @@ function renderRecentUsers(users) {
     return;
   }
   root.innerHTML = `
-    <table class="cx-table">
+    <table class="app-table">
       <thead><tr><th>User</th><th>Status</th><th>Joined</th><th></th></tr></thead>
       <tbody>
         ${users
@@ -54,7 +54,7 @@ function renderRecentUsers(users) {
           <tr>
             <td><div class="d-flex align-items-center gap-2">${avatarFor(item, "avatar-sm")}<div><div class="table-title">${escapeHtml(item.name)}</div><div class="table-subtitle">${escapeHtml(item.email)}</div></div></div></td>
             <td>${statusBadge(item.status)}</td>
-            <td class="text-cx-muted">${relativeTime(item.joinedAt)}</td>
+            <td class="text-app-muted">${relativeTime(item.joinedAt)}</td>
             <td class="text-end"><a class="btn btn-icon" href="users.html" aria-label="View user"><i class="bi bi-chevron-right"></i></a></td>
           </tr>
         `,
@@ -69,7 +69,7 @@ function renderRecentContacts(contacts) {
   const root = document.getElementById("recent-contacts");
   if (!contacts.length) {
     root.innerHTML =
-      '<div class="text-cx-muted small text-center py-4">No contacts yet.</div>';
+      '<div class="text-app-muted small text-center py-4">No contacts yet.</div>';
     return;
   }
   root.innerHTML = contacts
@@ -121,13 +121,13 @@ function renderHealth(stats) {
       .map(
         (bar) => `
     <div class="mb-3">
-      <div class="d-flex justify-content-between mb-1" style="font-size:.8rem"><span class="fw-semibold">${escapeHtml(bar.label)}</span><span class="text-cx-muted">${escapeHtml(bar.value)}</span></div>
+      <div class="d-flex justify-content-between mb-1" style="font-size:.8rem"><span class="fw-semibold">${escapeHtml(bar.label)}</span><span class="text-app-muted">${escapeHtml(bar.value)}</span></div>
       <div class="progress" style="height:7px;border-radius:99px;background:var(--border)"><div class="progress-bar" style="width:${bar.percent}%;background:var(--primary);border-radius:99px"></div></div>
     </div>
   `,
       )
       .join("") +
-    '<p class="text-cx-muted mb-0" style="font-size:.75rem">Metrics are generated from the local demo dataset.</p>';
+    '<p class="text-app-muted mb-0" style="font-size:.75rem">Metrics are generated from the local demo dataset.</p>';
 }
 
 async function loadDashboard() {
@@ -139,6 +139,6 @@ async function loadDashboard() {
     renderHealth(stats);
   } catch (error) {
     document.getElementById("admin-stats").innerHTML =
-      `<div class="col-12"><div class="cx-card cx-card-body text-danger">${escapeHtml(error.message)}</div></div>`;
+      `<div class="col-12"><div class="app-card app-card-body text-danger">${escapeHtml(error.message)}</div></div>`;
   }
 }

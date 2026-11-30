@@ -73,7 +73,7 @@ export function toast(message, type = 'success', title = '') {
   const root = document.getElementById('toast-root');
   if (!root) return;
   const element = document.createElement('div');
-  element.className = `cx-toast ${type}`;
+  element.className = `app-toast ${type}`;
   element.setAttribute('role', type === 'error' ? 'alert' : 'status');
   element.innerHTML = `
     ${title ? `<strong>${escapeHtml(title)}</strong>` : ''}
@@ -90,7 +90,7 @@ export function openModal({
   cancelLabel = 'Cancel',
   size = 'modal-lg',
   onConfirm = null,
-  confirmClass = 'btn-cx',
+  confirmClass = 'btn-app',
   showConfirm = true
 }) {
   const root = document.getElementById('modal-root');
@@ -98,17 +98,17 @@ export function openModal({
   closeModal();
 
   root.innerHTML = `
-    <div class="modal fade modal-cx" tabindex="-1" aria-labelledby="cx-modal-title" aria-hidden="true">
+    <div class="modal fade modal-app" tabindex="-1" aria-labelledby="app-modal-title" aria-hidden="true">
       <div class="modal-dialog ${size} modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title" id="cx-modal-title">${escapeHtml(title)}</h5>
+            <h5 class="modal-title" id="app-modal-title">${escapeHtml(title)}</h5>
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body">${body}</div>
           <div class="modal-footer">
-            <button type="button" class="btn btn-cx-outline" data-bs-dismiss="modal">${escapeHtml(cancelLabel)}</button>
-            ${showConfirm ? `<button type="button" class="btn ${confirmClass}" id="cx-modal-confirm">${escapeHtml(confirmLabel)}</button>` : ''}
+            <button type="button" class="btn btn-app-outline" data-bs-dismiss="modal">${escapeHtml(cancelLabel)}</button>
+            ${showConfirm ? `<button type="button" class="btn ${confirmClass}" id="app-modal-confirm">${escapeHtml(confirmLabel)}</button>` : ''}
           </div>
         </div>
       </div>
@@ -122,7 +122,7 @@ export function openModal({
     root.innerHTML = '';
   }, { once: true });
 
-  const confirmButton = element.querySelector('#cx-modal-confirm');
+  const confirmButton = element.querySelector('#app-modal-confirm');
   if (confirmButton && onConfirm) {
     confirmButton.addEventListener('click', async () => {
       confirmButton.disabled = true;
@@ -164,7 +164,7 @@ export function confirmDialog({ title = 'Please confirm', message, confirmLabel 
   return openModal({
     title,
     size: 'modal-md',
-    body: `<p class="mb-0 text-cx-muted" style="font-size:.88rem">${escapeHtml(message)}</p>`,
+    body: `<p class="mb-0 text-app-muted" style="font-size:.88rem">${escapeHtml(message)}</p>`,
     confirmLabel,
     confirmClass: 'btn-danger',
     onConfirm
@@ -174,12 +174,12 @@ export function confirmDialog({ title = 'Please confirm', message, confirmLabel 
 export function emptyState({ icon = 'bi-inbox', title, message, actionLabel = '', actionHref = '', actionAttrs = '' }) {
   const action = actionLabel
     ? (actionHref
-      ? `<a class="btn btn-cx btn-sm" href="${escapeHtml(actionHref)}" ${actionAttrs}>${escapeHtml(actionLabel)}</a>`
-      : `<button type="button" class="btn btn-cx btn-sm" ${actionAttrs}>${escapeHtml(actionLabel)}</button>`)
+      ? `<a class="btn btn-app btn-sm" href="${escapeHtml(actionHref)}" ${actionAttrs}>${escapeHtml(actionLabel)}</a>`
+      : `<button type="button" class="btn btn-app btn-sm" ${actionAttrs}>${escapeHtml(actionLabel)}</button>`)
     : '';
   return `
-    <div class="cx-empty">
-      <div class="cx-empty-icon"><i class="bi ${icon}"></i></div>
+    <div class="app-empty">
+      <div class="app-empty-icon"><i class="bi ${icon}"></i></div>
       <h3>${escapeHtml(title)}</h3>
       <p>${escapeHtml(message)}</p>
       ${action}
@@ -190,7 +190,7 @@ export function emptyState({ icon = 'bi-inbox', title, message, actionLabel = ''
 export function skeletonRows(rows = 5, columns = 5) {
   return Array.from({ length: rows }, () => `
     <tr>
-      ${Array.from({ length: columns }, () => '<td><div class="cx-skeleton cx-skeleton-line" style="width:78%"></div></td>').join('')}
+      ${Array.from({ length: columns }, () => '<td><div class="app-skeleton app-skeleton-line" style="width:78%"></div></td>').join('')}
     </tr>
   `).join('');
 }
@@ -203,5 +203,5 @@ export function statusBadge(status) {
     PENDING: ['badge-pending', 'Pending']
   };
   const [className, label] = map[normalized] || ['badge-inactive', normalized || 'Unknown'];
-  return `<span class="badge-cx ${className}"><i class="bi bi-circle-fill" style="font-size:.4rem"></i>${escapeHtml(label)}</span>`;
+  return `<span class="badge-app ${className}"><i class="bi bi-circle-fill" style="font-size:.4rem"></i>${escapeHtml(label)}</span>`;
 }

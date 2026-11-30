@@ -15,7 +15,7 @@ export async function initUserNotes(currentUser) {
   user = currentUser;
   const body = document.getElementById("note-body");
   body.addEventListener("input", () => {
-    body.classList.remove("is-invalid-cx");
+    body.classList.remove("is-invalid-app");
     document.getElementById("note-body-error").textContent = "";
   });
 
@@ -25,7 +25,7 @@ export async function initUserNotes(currentUser) {
       event.preventDefault();
       const content = body.value.trim();
       if (!content) {
-        body.classList.add("is-invalid-cx");
+        body.classList.add("is-invalid-app");
         document.getElementById("note-body-error").textContent =
           "Write something before saving.";
         body.focus();
@@ -97,7 +97,7 @@ function renderNotes() {
         .map(
           (note) => `
         <div class="col-12 col-md-6">
-          <article class="cx-card note-card p-3 h-100">
+          <article class="app-card note-card p-3 h-100">
             <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
               <h3 style="font-size:.92rem;font-weight:800;margin:0">${escapeHtml(note.title)}</h3>
               <div class="d-flex gap-1">
@@ -107,7 +107,7 @@ function renderNotes() {
             </div>
             ${note.contactId ? `<span class="tag-chip mb-2"><i class="bi bi-person me-1"></i>${escapeHtml(contactName(note.contactId))}</span>` : ""}
             <p class="mb-3">${escapeHtml(note.body)}</p>
-            <div class="text-cx-muted" style="font-size:.7rem"><i class="bi bi-clock me-1"></i>${relativeTime(note.updatedAt)}</div>
+            <div class="text-app-muted" style="font-size:.7rem"><i class="bi bi-clock me-1"></i>${relativeTime(note.updatedAt)}</div>
           </article>
         </div>
       `,
@@ -154,7 +154,7 @@ function openEditModal(note) {
       const bodyInput = modal.querySelector("#edit-note-body");
       const content = bodyInput.value.trim();
       if (!content) {
-        bodyInput.classList.add("is-invalid-cx");
+        bodyInput.classList.add("is-invalid-app");
         modal.querySelector("#edit-note-body-error").textContent =
           "Note content is required.";
         return false;

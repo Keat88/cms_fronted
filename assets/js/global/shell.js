@@ -16,7 +16,7 @@ function notificationMarkup(notification) {
         <small>${escapeHtml(notification.message)}</small>
         <small>${relativeTime(notification.createdAt)}</small>
       </div>
-      ${notification.read ? "" : `<button type="button" class="btn btn-sm btn-cx-soft flex-shrink-0" data-notification-id="${escapeHtml(notification.id)}" style="font-size:.68rem">Read</button>`}
+      ${notification.read ? "" : `<button type="button" class="btn btn-sm btn-app-soft flex-shrink-0" data-notification-id="${escapeHtml(notification.id)}" style="font-size:.68rem">Read</button>`}
     </div>
   `;
 }
@@ -30,13 +30,13 @@ async function loadNotifications(user) {
     const unread = notifications.filter((item) => !item.read).length;
     list.innerHTML = notifications.length
       ? notifications.map(notificationMarkup).join("")
-      : '<div class="text-cx-muted small p-3 text-center">You are all caught up.</div>';
+      : '<div class="text-app-muted small p-3 text-center">You are all caught up.</div>';
     if (count) {
       count.textContent = String(unread);
       count.classList.toggle("d-none", unread === 0);
     }
   } catch (error) {
-    list.innerHTML = `<div class="text-cx-muted small p-3 text-center">${escapeHtml(error.message)}</div>`;
+    list.innerHTML = `<div class="text-app-muted small p-3 text-center">${escapeHtml(error.message)}</div>`;
   }
 }
 
@@ -126,11 +126,11 @@ export function initShellInteractions(user) {
     });
     searchInput.addEventListener("input", () => {
       window.dispatchEvent(
-        new CustomEvent("cx:search", { detail: { query: searchInput.value } }),
+        new CustomEvent("app:search", { detail: { query: searchInput.value } }),
       );
     });
 
-    window.addEventListener("cx:navigated", (event) => {
+    window.addEventListener("app:navigated", (event) => {
       const query = new URL(
         event.detail.url,
         window.location.href,

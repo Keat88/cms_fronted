@@ -15,7 +15,7 @@ export async function initUserCategories(currentUser) {
   user = currentUser;
   const name = document.getElementById("category-name");
   name.addEventListener("input", () => {
-    name.classList.remove("is-invalid-cx");
+    name.classList.remove("is-invalid-app");
     document.getElementById("category-name-error").textContent = "";
   });
 
@@ -25,7 +25,7 @@ export async function initUserCategories(currentUser) {
       event.preventDefault();
       const value = name.value.trim();
       if (!value) {
-        name.classList.add("is-invalid-cx");
+        name.classList.add("is-invalid-app");
         document.getElementById("category-name-error").textContent =
           "Category name is required.";
         name.focus();
@@ -80,8 +80,8 @@ function renderCategories() {
     return;
   }
   root.innerHTML = `
-    <div class="table-responsive-cx">
-      <table class="cx-table">
+    <div class="table-responsive-app">
+      <table class="app-table">
         <thead><tr><th>Category</th><th>Contacts</th><th>Created</th><th class="text-end">Actions</th></tr></thead>
         <tbody>
           ${categories
@@ -92,8 +92,8 @@ function renderCategories() {
               return `
               <tr>
                 <td><div class="d-flex align-items-center gap-2"><span class="category-swatch" style="background:${escapeHtml(category.color)}"></span><div><div class="table-title">${escapeHtml(category.name)}</div><div class="table-subtitle">Marker color</div></div></div></td>
-                <td><span class="badge-cx badge-emerald">${count}</span></td>
-                <td class="text-cx-muted">${formatDate(category.createdAt)}</td>
+                <td><span class="badge-app badge-emerald">${count}</span></td>
+                <td class="text-app-muted">${formatDate(category.createdAt)}</td>
                 <td><div class="cell-actions">
                   <button type="button" class="btn btn-icon" data-edit="${category.id}" aria-label="Edit ${escapeHtml(category.name)}"><i class="bi bi-pencil"></i></button>
                   <button type="button" class="btn btn-icon danger" data-delete="${category.id}" aria-label="Delete ${escapeHtml(category.name)}"><i class="bi bi-trash3"></i></button>
@@ -146,7 +146,7 @@ function openEditModal(category) {
       const nameInput = modal.querySelector("#edit-category-name");
       const name = nameInput.value.trim();
       if (!name) {
-        nameInput.classList.add("is-invalid-cx");
+        nameInput.classList.add("is-invalid-app");
         modal.querySelector("#edit-category-name-error").textContent =
           "Category name is required.";
         return false;

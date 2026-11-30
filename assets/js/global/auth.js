@@ -16,7 +16,7 @@ async function withMinimumLoading(promise, ms = 650) {
 }
 //  error message
 function showFieldError(input, message) {
-  input.classList.add("is-invalid-cx");
+  input.classList.add("is-invalid-app");
   const target = document.getElementById(`${input.id}-error`);
   if (target) {
     target.textContent = message;
@@ -27,7 +27,7 @@ function showFieldError(input, message) {
 // clear form
 function clearField(input) {
   if (!input) return;
-  input.classList.remove("is-invalid-cx");
+  input.classList.remove("is-invalid-app");
   const target = document.getElementById(`${input.id}-error`);
   if (target) {
     target.textContent = "";

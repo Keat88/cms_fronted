@@ -1,7 +1,6 @@
-export { mockApi, demoCredentials, avatarFor, nextBirthday } from '../data/database.js';
+export { mockApi, avatarFor, nextBirthday } from "../data/database.js";
 
-
-// This point i take for use to recived data from backend. I think is not mind teacher i command it 
+// This point i take for use to recived data from backend. I think is not mind teacher i command it
 // const BASE_URL = "http://localhost:8080/api";
 // async function request(endpoint, options = {}) {
 //     const response = await fetch(`${BASE_URL}${endpoint}`, {
