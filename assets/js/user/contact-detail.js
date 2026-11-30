@@ -6,6 +6,7 @@ import {
   nextBirthday,
 } from "../global/utils.js";
 
+
 export function openContactDetailModal(contact, categories = []) {
   if (!contact) return;
   const labels = contact.categoryIds

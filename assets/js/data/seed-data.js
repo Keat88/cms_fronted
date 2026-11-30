@@ -1,5 +1,6 @@
 
 // This step i using js  , I don't wanna change it to json . It's object  for recived data from backend 
+// This object i using Ai generate , beacuse for page i make array object only one. if write need to write again and again so just write one and ai generate together 
 export const STATE_VERSION = 2;
 export const DEMO_PASSWORD_ADMIN = "reanotjes001";
 export const DEMO_PASSWORD_USER = "lyheak2008";

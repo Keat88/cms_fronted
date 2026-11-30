@@ -246,20 +246,8 @@ function initForgot() {
     }
   });
 }
-function initSocialButtons() {
-  document.querySelectorAll("[data-provider]").forEach((button) => {
-    button.addEventListener("click", () => {
-      toast(
-        `${button.dataset.provider} sign-in is not configured in this demo.`,
-        "warning",
-        "External provider",
-      );
-    });
-  });
-}
 initTheme();
 initPasswordToggles();
 initLogin();
 initRegister();
 initForgot();
-initSocialButtons();
