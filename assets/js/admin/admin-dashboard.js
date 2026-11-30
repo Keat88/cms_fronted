@@ -122,7 +122,7 @@ function renderHealth(stats) {
         (bar) => `
     <div class="mb-3">
       <div class="d-flex justify-content-between mb-1" style="font-size:.8rem"><span class="fw-semibold">${escapeHtml(bar.label)}</span><span class="text-cx-muted">${escapeHtml(bar.value)}</span></div>
-      <div class="progress" style="height:7px;border-radius:99px;background:var(--cx-border)"><div class="progress-bar" style="width:${bar.percent}%;background:var(--cx-primary);border-radius:99px"></div></div>
+      <div class="progress" style="height:7px;border-radius:99px;background:var(--border)"><div class="progress-bar" style="width:${bar.percent}%;background:var(--primary);border-radius:99px"></div></div>
     </div>
   `,
       )

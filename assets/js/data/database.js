@@ -1,5 +1,5 @@
 
-// Teacher  this ponit i just make it for git data from database with api. after complete you assingement i'll complete change it for small project 
+// Teacher this step i change it to use i just make it for git data from database with api. after complete you assingement i'll complete change it for small project 
 import {
   escapeHtml,
   initials,
