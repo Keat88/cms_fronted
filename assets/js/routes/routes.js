@@ -1,5 +1,3 @@
-// One place that describes where pages live and who may open them.
-// Keeping this list here means the guard and the router use the same rules.
 
 export const ROLES = {
   ADMIN: 'ADMIN',
